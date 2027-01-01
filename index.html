@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Survey | Thilaksan S</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Manrope:wght@300;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Oxanium:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04140f;--ink:#effff2;--cyan:#7dff9e;--amber:#ffd966}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Manrope,sans-serif}
+canvas{position:fixed;inset:0}
+main{position:relative;z-index:1}
+section{min-height:150vh;padding:0 7vw}
+.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:9vh;text-shadow:0 0 14px #000}
+h1,h2{font-family:Syne,sans-serif;line-height:1.05}
+h1{font-size:clamp(46px,10vw,130px)}
+h2{font-size:clamp(32px,5vw,64px);margin-bottom:14px}
+p{max-width:52ch}
+nav{position:fixed;top:16px;right:16px;z-index:3;display:flex;padding:5px;border:1px solid #ffffff33;border-radius:40px;background:#04140faa;backdrop-filter:blur(10px)}
+nav a,.b{color:var(--ink);background:none;border:0;text-decoration:none;font:600 13px Manrope,sans-serif;padding:6px 14px;border-radius:30px;cursor:pointer}
+.b{border:1px solid #7dff9e88;margin:10px 8px 0 0}
+nav a:hover,.b:hover,.b:focus-visible,.b[aria-pressed=true]{background:var(--cyan);color:var(--bg)}
+#info{margin-top:14px;min-height:3.4em}
+.tag{position:fixed;z-index:1;font:600 12px Manrope,sans-serif;border:1px solid var(--amber);background:#04140fcc;padding:3px 9px;pointer-events:none;opacity:0}
+h1{background:linear-gradient(100deg,#fff 30%,#7dff9e,#d4ff6a,#fff 80%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.pin>p,.pin>div{backdrop-filter:blur(8px)}
+.pin>p{border-left:2px solid var(--cyan);padding:8px 16px;background:linear-gradient(90deg,#0f3020cc,transparent)}
+#hud{position:fixed;inset:12px;z-index:2;pointer-events:none;border:1px solid #7dff9e33;font:600 12px Manrope,sans-serif;color:var(--cyan)}
+#hud span{position:absolute;right:14px;bottom:8px;text-align:right}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--cyan),#d4ff6a)}
+#ret{position:fixed;z-index:2;width:30px;height:30px;margin:-15px;border:1px dashed var(--cyan);border-radius:50%;pointer-events:none;animation:sp 6s linear infinite;left:-50px;top:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){h1,#ret{animation:none}}
+.sheet{min-height:0;padding:12vh 7vw}
+.sheet h2{text-shadow:0 0 14px #000}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:20px}
+.c{padding:22px;border:1px solid #7dff9e55;border-radius:4px 24px;background:#0a2418cc;backdrop-filter:blur(12px);transition:transform .25s,box-shadow .25s}
+.c:hover{transform:translateY(-6px);box-shadow:0 0 32px #7dff9e55}
+.c h3{font:700 20px Syne,sans-serif;margin-bottom:8px}
+.shot{height:130px;margin-bottom:14px;display:grid;place-items:center;border:1px dashed #d4ff6a88;background:repeating-linear-gradient(45deg,#7dff9e12 0 2px,transparent 2px 14px);font-size:13px}
+summary{cursor:pointer;color:var(--cyan);font-weight:600;margin-top:10px}
+#boot{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:22px;background:#04140ff2}
+.orb{width:130px;aspect-ratio:1;border-radius:50%;border:3px dashed var(--cyan);box-shadow:0 0 45px var(--cyan),inset 0 0 45px var(--cyan);animation:sp 8s linear infinite}
+#ai{position:fixed;left:22px;bottom:22px;z-index:4;width:min(330px,calc(100vw - 44px));padding:12px;border:1px solid #7dff9e77;border-radius:4px 20px;background:#04140fe6;font-size:13px}
+#ai summary{margin:0}#say{margin:8px 0;min-height:3.4em}
+#ai input{width:100%;padding:8px 12px;background:#0005;border:1px solid #7dff9e55;border-radius:20px;color:var(--ink);font:inherit}
+.pin{padding-bottom:30vh}
+body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#7dff9e08 3px 4px)}
+.c,#ai{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);border-radius:0}
+.c{background:linear-gradient(135deg,#7dff9e22,#0a2418dd 40%);transition:transform .25s}.c:hover{transform:perspective(700px) rotateX(4deg) translateY(-8px)}
+.sheet h2{border-bottom:1px solid #7dff9e55;padding-bottom:8px}
+#sys{position:fixed;right:22px;bottom:40px;z-index:4;display:flex;gap:6px}#sys select{background:#0a2418;color:var(--ink);border-radius:20px;border:1px solid #7dff9e77}
+@media(max-width:700px){#sys{bottom:auto;top:66px}}
+#projects{height:420vh;min-height:0;padding:0}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1200px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:70px 0 90px}
+.orbit{position:relative;flex:1;width:100%;transform-style:preserve-3d}
+.orbit .c{position:absolute;left:50%;top:50%;width:min(80vw,380px);max-height:100%;overflow:auto;transition:transform .7s,opacity .7s}
+.steps{display:flex;gap:14px;align-items:center;position:relative;z-index:2}
+body::after,#hud,#ret,.tag{display:none}
+.shot{display:block;height:160px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+#home .pin{padding-bottom:18vh}
+#home .actions{backdrop-filter:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.actions .b{margin:0;font-size:15px;padding:12px 26px}
+.actions .main{background:var(--cyan);color:var(--bg)}
+.actions .main:hover{box-shadow:0 0 28px #7dff9e88}
+#filmbar{position:fixed;left:50%;bottom:28px;z-index:6;transform:translateX(-50%);display:none;align-items:center;gap:16px}
+#filmbar i{display:block;width:min(46vw,320px);height:2px;background:#ffffff26}
+#filmbar u{display:block;height:100%;background:var(--cyan);transform-origin:left;transform:scaleX(0)}
+#filmbar .b{margin:0;background:#04140faa}
+nav,#ai,#sys,#home .pin{transition:opacity .5s}
+body.film nav,body.film #ai,body.film #sys,body.film #home .pin{opacity:0;pointer-events:none}
+body.film #filmbar{display:flex}
+html:has(body.film){overflow:hidden}
+</style>
+</head>
+<body>
+<div id="hud"><span></span><div id="bar"></div></div><div id="ret"></div>
+<nav><a href="#home">City</a><a href="#about">About</a><a href="#street">Street</a><a href="#meetings">Meetings</a><a href="#analysis">Analysis</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<div id="filmbar"><i><u></u></i><button class="b" id="skip">Skip</button></div>
+<main>
+<section id="home" style="height:100vh;min-height:0;padding-top:0;padding-bottom:0"><div class="pin"><h1>Thilaksan S</h1><p>Town and Country Planning, University of Moratuwa</p><div class="actions"><button class="b main" id="play">About me</button><a class="b" href="#projects">Projects</a></div></div></section>
+<section id="about" class="sheet"><h2>About me</h2><div class="cards"><article class="c"><h3>Profile</h3><p>I am a fourth-year Town and Country Planning undergraduate at the University of Moratuwa. I use GIS, spatial modelling and web mapping to turn planning questions into clear evidence that supports sustainable, inclusive places.</p></article><article class="c"><h3>Skills</h3><p>GIS and mapping: ArcMap, QGIS, GRASS GIS.<br>Modelling and remote sensing: FUTURES, TerrSet, Google Earth Engine.<br>Code and web: Python, Google Apps Script, GeoJSON, Netlify.</p></article><article class="c"><h3>Experience</h3><p>Trainee Town Planner, National Physical Planning Department. Land-use simulation, carrying-capacity analysis and GIS mapping for the North Western Province.</p></article></div></section>
+<section id="street"><div class="pin"><h2>Reading the street</h2><p>My research compares computational ways to assess Colombo’s street environments from a pedestrian’s point of view.</p></div></section>
+<section id="meetings" class="sheet">
+<style>
+.meet{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.meet img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+/* Name and greeting */
+#who{max-width:540px;font-family:Oxanium,sans-serif}
+#intro h1,#home h1{font-family:Orbitron,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+#intro h1{font-size:clamp(32px,5.2vw,64px);margin:12px 0;filter:drop-shadow(0 0 14px #39ff8866)}
+#who .hi{display:inline-block;font-size:18px;font-weight:600;padding:7px 18px;border:1px solid #39ff8877;border-radius:30px 30px 30px 4px;background:#39ff8814}
+.wave{display:inline-block;transform-origin:70% 80%}
+#who .deg{font-size:20px;font-weight:600;color:#39ff88}
+#who .uni{opacity:.8}
+#who .tag{position:static;opacity:1;background:none;border:0;border-left:2px solid #39ff88;padding:0 12px;margin:16px 0 8px;font:400 16px Oxanium,sans-serif}
+.go #who .hi{animation:sweep .9s 1s both}
+.go #who .tag{animation:sweep 1.2s 1.8s both}
+.go .wave{animation:wave 1.4s 2s 3}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wave{20%,60%{rotate:20deg}40%,80%{rotate:-10deg}}
+@media(prefers-reduced-motion:reduce){.go #who *{animation:none!important}}
+</style>
+<h2>Planning meetings and workshops</h2>
+<div class="cards">
+
+<article class="c">
+<h3>Eastern Province Regional Physical Plan</h3>
+<p><b>December 2026 | Trincomalee</b></p>
+<p>Participated in the Regional Planning Committee meeting at the Governor’s Secretariat, where NPPD presented the Eastern Regional Plan 2035.</p>
+<div class="meet">
+<a href="images/ERP_1.jpeg" target="_blank"><img src="images/ERP_1.jpeg" alt="Eastern Province planning meeting, photo 1" loading="lazy"></a>
+<a href="images/ERP_2.jpeg" target="_blank"><img src="images/ERP_2.jpeg" alt="Eastern Province planning meeting, photo 2" loading="lazy"></a>
+</div>
+</article>
+
+<article class="c">
+<h3>Internship progress evaluations</h3>
+<p><b>August to October 2026 | NPPD</b></p>
+<p>Attended progress evaluation meetings on my analysis and other internship work.</p>
+<div class="meet">
+<a href="images/NP_1.JPG" target="_blank"><img src="images/NP_1.JPG" alt="Internship evaluation, photo 1" loading="lazy"></a>
+<a href="images/NP_2.jpeg" target="_blank"><img src="images/NP_2.jpeg" alt="Internship evaluation, photo 2" loading="lazy"></a>
+<a href="images/NP_3.jpeg" target="_blank"><img src="images/NP_3.jpeg" alt="Internship evaluation, photo 3" loading="lazy"></a>
+<a href="images/NP_4.jpeg" target="_blank"><img src="images/NP_4.jpeg" alt="Internship evaluation, photo 4" loading="lazy"></a>
+<a href="images/NP_5.jpeg" target="_blank"><img src="images/NP_5.jpeg" alt="Internship evaluation, photo 5" loading="lazy"></a>
+</div>
+</article>
+
+<article class="c">
+<h3>Western Urban Agglomeration Development Project</h3>
+<p><b>August 2026 | One-week workshop</b></p>
+<p>Conducted in collaboration with KOICA, KRIHS and Sambo Engineering, giving exposure to international planning practices and inter-agency collaboration.</p>
+<div class="meet">
+<a href="images/WU_1.jpeg" target="_blank"><img src="images/WU_1.jpeg" alt="Western Urban Agglomeration workshop, photo 1" loading="lazy"></a>
+<a href="images/WU_2.jpeg" target="_blank"><img src="images/WU_2.jpeg" alt="Western Urban Agglomeration workshop, photo 2" loading="lazy"></a>
+<a href="images/WU_3.jpeg" target="_blank"><img src="images/WU_3.jpeg" alt="Western Urban Agglomeration workshop, photo 3" loading="lazy"></a>
+</div>
+</article>
+
+<article class="c">
+<h3>Northern Province Regional Physical Plan</h3>
+<p><b>July 2026 | Jaffna</b></p>
+<p>Participated in the stakeholder consultation at the Office of the Chief Secretary, Northern Provincial Council.</p>
+<div class="meet">
+<a href="images/NRP.jpeg" target="_blank"><img src="images/NRP.jpeg" alt="Northern Province stakeholder consultation" loading="lazy"></a>
+</div>
+</article>
+
+<article class="c">
+<h3>Ministerial-level meeting</h3>
+<p><b>July 2026 | NPPD</b></p>
+<p>Participated in a meeting with Hon. Bimal Rathnayake, Minister of Transport, Highways and Urban Development, gaining exposure to the link between national infrastructure and spatial planning.</p>
+<div class="meet">
+<a href="images/MM_1.jpeg" target="_blank"><img src="images/MM_1.jpeg" alt="Ministerial-level meeting, photo 1" loading="lazy"></a>
+<a href="images/MM_2.jpeg" target="_blank"><img src="images/MM_2.jpeg" alt="Ministerial-level meeting, photo 2" loading="lazy"></a>
+</div>
+</article>
+
+</div>
+</section>
+<section id="analysis" class="sheet"></section>
+<section id="projects"><div class="stage"><h2>Projects</h2><div class="orbit"><article class="c"><a class="shot" href="images/Renewable_energy_Cover.png" target="_blank">
+  <img src="images/Renewable_energy_Cover.png" alt="Renewable energy suitability web map of Sri Lanka">
+</a><h3>Renewable Energy Suitability Mapping</h3><p><b>Individual project | GIS and web mapping</b></p><p>A public web map of district-level solar and wind suitability in Sri Lanka, with particular interest in Puttalam and Mannar.</p><a class="b" href="https://renewableenergythilaksan.netlify.app/" target="_blank" rel="noopener">View live map</a><details><summary>Project details</summary><p><b>Problem:</b> Identifying suitable zones for solar and wind development.</p><p><b>Approach:</b> GIS weighted overlay analysis, published as a login-free map for desktop and mobile.</p><p><b>Participation:</b> Visitors suggest sites through a Google Form; Apps Script converts responses to GeoJSON, shown as 50 m circles by energy type. Visitors can also comment.</p><p><b>Value:</b> Can support planners, researchers, investors and communities.</p></details></article><article class="c"><h3>Urban Accessibility and Spatial Equity, Kandy</h3><p><b>Individual project | ArcMap</b></p><p>Network-based analysis of access to public transport along Kandy’s road network.</p><details><summary>Project details</summary><p><b>Problem:</b> Access to public transport may be uneven across the city.</p><p><b>Approach:</b> Service-area analysis for bus, train and tuk-tuk services.</p><p><b>Result:</b> Service-area maps that provide a basis for identifying underserved areas and planning better connections.</p></details></article><article class="c"><h3>Urban Growth and Land-Use Change, Puttalam and Mannar</h3><p><b>Group project | Earth Engine, QGIS, TerrSet, Python</b></p><p>Examining past land-cover change and possible future growth.</p><details><summary>Project details</summary><p><b>My role:</b> Prepared the historical land-use layers for both districts, providing the baseline for change analysis and simulation.</p><p><b>Team methods:</b> Random Forest classification, entropy change analysis and CA–Markov modelling.</p></details></article><article class="c"><h3>Land-Use Simulation, North Western Province</h3><p><b>NPPD internship | FUTURES, GRASS GIS, ArcMap</b></p><p>Assessing how land use may change across the province.</p><details><summary>Project details</summary><p><b>My role:</b> Applied the FUTURES model, presented outputs to the planning team, revised maps after technical feedback and conducted carrying-capacity analysis.</p><p><b>Result:</b> Future land-use maps and GIS outputs for the province’s situation analysis.</p></details></article></div><div class="steps"><button class="b" id="prev">Previous</button><span id="count"></span><button class="b" id="next">Next</button></div></div></section>
+<section id="contact"><div class="pin"><h2>Let’s plan greener cities</h2><p>Open to planning, GIS and research opportunities.</p><div><a class="b" href="mailto:s.thilaksan20020526@gmail.com">Email me</a><a class="b" href="https://www.linkedin.com/in/thilaksan-sivapalan" target="_blank" rel="noopener">LinkedIn</a></div></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+const T=THREE,R=Math.random,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new T.WebGLRenderer({antialias:true});document.body.prepend(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x04140f);scene.fog=new T.FogExp2(0x04140f,.012);
+const cam=new T.PerspectiveCamera(55,1,.1,400);
+const line=(c,o)=>new T.LineBasicMaterial({color:c,transparent:true,opacity:o});
+
+// City: buildings rise on load, with a faint mirrored copy as a wet-road reflection
+const city=new T.Group(),mirror=new T.Group(),towers=[];scene.add(city,mirror);mirror.scale.y=-1;
+const box=new T.BoxGeometry(1,1,1).translate(0,.5,0),edges=new T.EdgesGeometry(box);
+for(let x=-7;x<=7;x++)for(let z=-9;z<=7;z++){
+  if(Math.abs(x)<1)continue;
+  const h=1+R()*R()*(Math.abs(x)>2?14:5),warm=R()<.18,c=warm?0xffd966:0x35c98a;
+  const g=new T.Group();g.position.set(x*4,0,z*4);g.scale.set(2.4,.01,2.4);
+  g.add(new T.Mesh(box,new T.MeshBasicMaterial({color:0x0c2a1c})),new T.LineSegments(edges,line(c,warm?.9:.5)));
+  city.add(g);
+  const m=new T.LineSegments(edges,line(c,.12));m.position.copy(g.position);mirror.add(m);
+  towers.push({g,m,h,d:Math.hypot(x,z)*.12});
+}
+const grid=new T.GridHelper(120,60,0x2f7d4f,0x14402a);scene.add(grid);
+
+// Street trees as point clouds
+const tp=[];for(let z=-34;z<30;z+=5)for(const x of[-2.6,2.6])for(let i=0;i<120;i++){const r=R()*.9,a=R()*6.28,b=R()*3.14;tp.push(x+r*Math.sin(b)*Math.cos(a),2+r*Math.cos(b),z+r*Math.sin(b)*Math.sin(a))}
+const points=(arr,color,size)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(arr,3));return new T.Points(g,new T.PointsMaterial({color,size,transparent:true,opacity:.8}))};
+const trees=points(tp,0x52ffa8,.14);scene.add(trees);
+const sp=[];for(let i=0;i<1800;i++)sp.push((R()-.5)*90,R()*35,(R()-.5)*90);
+const dust=points(sp,0xf4ff9a,.1);scene.add(dust);
+
+const scan=new T.Mesh(new T.PlaneGeometry(14,6),new T.MeshBasicMaterial({color:0x7dff9e,transparent:true,opacity:.09,side:T.DoubleSide,depthWrite:false}));
+scan.position.y=3;scene.add(scan);
+
+// Holographic map layers for the projects
+const info=['Comparative computational assessment of pedestrian-view street environments in Colombo.','GN Division mapping and spatial cluster analysis in Python.','3D land use and land cover map of the DS Division. In progress.','Trainee Town Planner internship at the National Physical Planning Department.'];
+const layers=[0x7dff9e,0xd4ff6a,0x52ffa8,0xffd966].map((c,i)=>{
+  const g=new T.Group();
+  g.add(new T.GridHelper(9,9,c,c),new T.Mesh(new T.PlaneGeometry(9,9).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.12,side:T.DoubleSide,depthWrite:false})));
+  g.position.set(0,18+i*1.6,0);scene.add(g);return g});
+let sel=0;
+
+// Labels pinned to the street scene (illustrative)
+const tags=[['Green frontage',-5,4,4],['Tree canopy',2.6,3,9],['Sidewalk',-2,.2,11]].map(([t,...p])=>{const e=document.createElement('div');e.className='tag';e.textContent=t;document.body.append(e);return{e,v:new T.Vector3(...p)}});
+
+
+// Neon roads and moving traffic
+const cars=[];
+for(let i=0;i<24;i++){
+  const along=i%2,dir=R()<.5?-1:1,lane=along?(R()<.5?-1:1):(Math.floor(R()*14)-7)*4+2;
+  const m=new T.Mesh(new T.BoxGeometry(along?.14:2,.08,along?2:.14),new T.MeshBasicMaterial({color:dir>0?0xffd966:0xb9ffd0}));
+  m.position.set(lane,.15,lane);scene.add(m);cars.push({m,along,dir,o:R()*70,v:5+R()*12});
+}
+// Data arcs with travelling pulses
+const arcs=[];
+for(let i=0;i<14;i++){
+  const p=()=>new T.Vector3((R()-.5)*48,2+R()*6,(R()-.5)*56),A=p(),B=p(),M=A.clone().add(B).multiplyScalar(.5);M.y+=14;
+  const c=new T.QuadraticBezierCurve3(A,M,B);
+  const L=new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(40)),line(0xd4ff6a,.3));scene.add(L);
+  const d=new T.Mesh(new T.SphereGeometry(.22,8,8),new T.MeshBasicMaterial({color:0xffffff}));scene.add(d);arcs.push({c,d,L,o:R()});
+}
+// Holographic survey compass above the city
+const compass=new T.Group();compass.position.set(0,17,-20);scene.add(compass);
+[5,6.2,7.4].forEach((r,i)=>compass.add(new T.Mesh(new T.TorusGeometry(r,.05+(i===1)*.08,8,i===2?14:100),new T.MeshBasicMaterial({color:[0x7dff9e,0xd4ff6a,0xffd966][i],wireframe:i===2}))));
+const core=new T.Mesh(new T.IcosahedronGeometry(2.2,1),new T.MeshBasicMaterial({color:0x7dff9e,wireframe:true}));compass.add(core);
+// Radar sweep on the ground
+const radar=new T.Mesh(new T.CircleGeometry(34,40,0,.6).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x7dff9e,transparent:true,opacity:.1,depthWrite:false,blending:T.AdditiveBlending}));
+radar.position.y=.08;
+const hud=document.querySelector('#hud span'),bar=document.getElementById('bar'),ret=document.getElementById('ret');
+addEventListener('pointermove',e=>{ret.style.left=e.clientX+'px';ret.style.top=e.clientY+'px'});
+// Green city: rooftop gardens, solar roofs, parks and wind turbines
+const roof=[],park=[],solar=[];
+towers.forEach(o=>{const {x,z}=o.g.position;
+  if(R()<.55)for(let i=0;i<60;i++)roof.push(x+(R()-.5)*2.2,o.h+R()*.5,z+(R()-.5)*2.2);
+  else{const p=new T.Mesh(new T.BoxGeometry(2,.12,1.6),new T.MeshBasicMaterial({color:0x1d5c8f}));p.position.set(x,o.h+.3,z);p.rotation.x=-.3;scene.add(p);solar.push(p);roof.push(x,o.h,z)}
+});
+for(let i=0;i<5000;i++){const x=(R()-.5)*100,z=(R()-.5)*100;if(Math.abs(x)>30||Math.abs(z)>36)park.push(x,R()*1.6,z)}
+const roofs=points(roof,0x8dff6a,.16),parks=points(park,0x2fbf6b,.45);scene.add(roofs,parks);
+const rotors=[];
+for(let i=0;i<7;i++){
+  const g=new T.Group(),white=new T.MeshBasicMaterial({color:0xcfe8d8});g.position.set(-36+i*12,0,-42-(i%2)*6);
+  const mast=new T.Mesh(new T.CylinderGeometry(.15,.35,18,8),white);mast.position.y=9;
+  const r=new T.Group();r.position.set(0,18,.5);
+  for(let j=0;j<3;j++){const h=new T.Group(),blade=new T.Mesh(new T.BoxGeometry(.3,6,.1),white);blade.position.y=3;h.add(blade);h.rotation.z=j*2.094;r.add(h)}
+  g.add(mast,r);scene.add(g);rotors.push(r);
+}
+function extras(t,s){
+  rotors.forEach((r,i)=>r.rotation.z=calm?i:t*1.2+i);
+  const k=calm?0:t;
+  cars.forEach(o=>{const z=((o.o+k*o.v)%70-35)*o.dir;o.m.position[o.along?'z':'x']=z});
+  arcs.forEach(o=>o.d.position.copy(o.c.getPoint((o.o+k*.25)%1)));
+  compass.visible=false;compass.children.forEach((c,i)=>{c.rotation.x=k*(.2+i*.13);c.rotation.y=k*(.3-i*.11)});
+  radar.rotation.y=-k*.9;
+  hud.textContent='Colombo 6.93\u00b0 N, 79.85\u00b0 E | altitude '+Math.round(cam.position.y*10)+' m (model)';
+  bar.style.width=s/3*100+'%';
+}
+const fx=(()=>{
+const S=scene,V=(x,y,z)=>new T.Vector3(x,y,z),U={};for(const k of['uZoom','uCamVel','uTime','uProx','uPortal'])U[k]={value:0};U.uPointer={value:new T.Vector2()};
+const head='uniform float uZoom,uCamVel,uTime,uProx,uPortal,uFocus;uniform vec2 uPointer;';
+const mat=(vs,fs,o={})=>new T.ShaderMaterial(Object.assign({uniforms:Object.assign({uFocus:{value:0}},U),vertexShader:head+vs,fragmentShader:head+fs,transparent:true,depthWrite:false},o));
+const surf='varying vec3 vN,vW;varying vec2 vUv;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}';
+const env='vec3 env(vec3 d){float a=sin(d.x*5.+uTime*.3)*sin(d.y*7.-uTime*.2);return mix(vec3(.01,.1,.07),vec3(.45,1.,.55),smoothstep(.2,1.,a))+vec3(1.,.85,.4)*pow(max(d.y,0.),6.);}';
+const nearF='float nearFade(vec3 w){return smoothstep(.6,3.5,distance(w,cameraPosition));}';
+
+// 1 camera rig
+const curve=a=>new T.CatmullRomCurve3(a.map(p=>V(...p)));
+const eye=curve([[0,0,13],[1,.5,6],[0,0,-6],[0,1,-18],[0,.8,-20],[9,2,-31],[2,0,-47],[0,0,-52]]);
+const aim=curve([[0,0,0],[0,0,-3],[0,0,-20],[0,0,-30],[0,0,-30],[0,0,-42],[0,0,-62],[0,0,-64]]);
+// 2 aperture ring
+const glass=mat(surf,`varying vec3 vN,vW;varying vec2 vUv;${env}${nearF}
+void main(){vec3 I=normalize(vW-cameraPosition),N=normalize(vN);
+vec3 c=vec3(env(refract(I,N,.70)).r,env(refract(I,N,.74)).g,env(refract(I,N,.78)).b);
+float f=pow(1.-abs(dot(-I,N)),3.);float tick=step(.92,fract(vUv.x*120.))*uZoom;
+c+=f*(.8+uProx*1.6)*vec3(.6,1.,.8)+tick*.6;gl_FragColor=vec4(c,(.45+f*.55)*nearFade(vW));}`);
+const ring=new T.Group();S.add(ring);
+const torus=(r,t,seg)=>{const m=new T.Mesh(new T.TorusGeometry(r,t,24,seg),glass);ring.add(m);return m};
+torus(3,.42,128);const b1=torus(2.35,.1,8),b2=torus(2.05,.07,6);
+const flare=new T.Mesh(new T.PlaneGeometry(18,2),mat(surf,`varying vec2 vUv;void main(){vec2 p=vUv-.5;float a=exp(-abs(p.y)*38.)*exp(-abs(p.x)*6.)*(.35+uProx+uCamVel*.4);gl_FragColor=vec4(.5,1.,.75,a);}`,{blending:T.AdditiveBlending}));S.add(flare);
+// 3 particles as velocity-stretched segments, plus mist
+const N=30000,pos=new Float32Array(N*6),end=new Float32Array(N*2);
+for(let i=0;i<N;i++){const x=(Math.random()-.5)*40,y=(Math.random()-.5)*24,z=Math.random()*80;pos.set([x,y,z,x,y,z],i*6);end[i*2+1]=1}
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('end',new T.BufferAttribute(end,1));
+const drift=`vec3 drift(vec3 p){p.x+=sin(p.y*.4+uTime*.4)+cos(p.z*.3+uTime*.2);p.y+=sin(p.z*.35-uTime*.3)+cos(p.x*.3);
+p.z=cameraPosition.z-mod(cameraPosition.z-p.z,80.)+4.;p.xy+=uPointer*.6;p.y+=10.;return p;}`;
+const streaks=new T.LineSegments(pg,mat(`attribute float end;varying float vA;${drift}
+void main(){vec3 p=drift(position);p.z+=end*(.06+uCamVel*2.5);vA=(1.-end*.8)*smoothstep(1.,6.,distance(p,cameraPosition))*(.5+uZoom*.5);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+'varying float vA;void main(){gl_FragColor=vec4(.6,1.,.65,vA);}',{blending:T.AdditiveBlending}));
+const mg=new T.BufferGeometry();mg.setAttribute('position',new T.BufferAttribute(pos.slice(0,900),3));
+const mist=new T.Points(mg,mat(`${drift}void main(){vec4 v=viewMatrix*vec4(drift(position),1.);gl_PointSize=min(160.,900./max(1.,-v.z));gl_Position=projectionMatrix*v;}`,
+'void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.2,.8,.5,.07*(1.-smoothstep(0.,.5,d)));}'));
+streaks.frustumCulled=mist.frustumCulled=false;S.add(streaks,mist);
+// 4 column and carousel
+const hub=V(0,0,-32);
+const column=new T.Group();column.position.copy(hub);S.add(column);
+const oct=new T.OctahedronGeometry(1);
+for(let i=0;i<60;i++){const m=new T.Mesh(oct,glass),a=i*2.4;m.position.set(Math.cos(a)*.9,i*.22-6.6,Math.sin(a)*.9);m.scale.set(.3,.8+(i%5)*.2,.3);m.rotation.set(a,a,.4);column.add(m)}
+const data=[['Colombo streetscapes','Assessing streets from a pedestrian’s view','#7dff9e'],['Anuradhapura clusters','GN Division spatial cluster analysis','#d4ff6a'],['Padiyatalawa 3D','Land use and land cover map, in progress','#6affd9'],['NPPD','Trainee Town Planner internship','#ffd966']];
+const cardG=new T.PlaneGeometry(4.8,3);
+const cards=data.map(([title,,col])=>{const c=document.createElement('canvas');c.width=1024;c.height=640;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 70px system-ui';x.textAlign='center';x.fillText(title,512,340,940);
+const m=mat(surf,`uniform sampler2D map;uniform vec3 tint;varying vec3 vN,vW;varying vec2 vUv;${env}${nearF}
+void main(){vec3 I=normalize(vW-cameraPosition);vec2 q=abs(vUv-.5)*vec2(1.6,1.)-vec2(.72,.42);float sd=length(max(q,0.))+min(max(q.x,q.y),0.)-.08;
+if(sd>0.)discard;vec3 g=env(I+vec3((vUv-.5)*.5,0.))*tint;float rim=smoothstep(-.015,0.,sd);
+vec2 m=abs(fract(vUv*vec2(32.,20.))-.5);float grid=step(.46,max(m.x,m.y))*uZoom*.25;
+vec3 c=g*(.25+uFocus*.45)+tint*(rim+grid)+texture2D(map,vUv).a;gl_FragColor=vec4(c,(.6+uFocus*.35)*nearFade(vW));}`,{side:T.DoubleSide});
+m.uniforms.map={value:new T.CanvasTexture(c)};m.uniforms.tint={value:new T.Color(col)};const mesh=new T.Mesh(cardG,m);S.add(mesh);return mesh});
+// 5 dome portal and halftone
+const dome=new T.LineSegments(new T.WireframeGeometry(new T.SphereGeometry(5,24,10,0,6.283,0,1.57)),new T.LineBasicMaterial({color:0x7dff9e,transparent:true,opacity:.4}));dome.position.set(0,0,-62);S.add(dome);
+const dots=new T.Mesh(new T.PlaneGeometry(24,14),mat(surf,`varying vec2 vUv;
+float lum(vec2 p){return .5+.25*sin(p.x*9.+uTime*.5)*cos(p.y*7.)+.25*sin(length(p-.5-uPointer*.2)*22.-uTime);}
+float dotAt(vec2 uv){vec2 n=vec2(96.,56.)*(1.+floor(uZoom*2.)*.5);vec2 c=(floor(uv*n)+.5)/n;float r=.55*lum(c);return 1.-smoothstep(r-.08,r+.08,length(fract(uv*n)-.5));}
+void main(){vec2 s=vec2(.002+uCamVel*.015,0.);vec3 c=vec3(dotAt(vUv+s),dotAt(vUv),dotAt(vUv-s))*vec3(.7,1.,.6);
+vec2 p=(vUv-.5)*vec2(1.7,1.);float a=1.-smoothstep(uPortal-.02,uPortal,length(p));gl_FragColor=vec4(c,a*.3*step(.001,uPortal));}`));
+dots.position.set(0,0,-63);S.add(dots);
+
+ring.position.set(0,17,-20);flare.position.copy(ring.position);column.position.set(0,18,0);dome.position.set(0,0,-20);dome.scale.setScalar(2.4);dots.position.set(0,14,6);
+let zoom=0,turn=0,prev=0,px=0,py=0;const v=V(0,0,0),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=1-e.clientY/innerHeight*2});
+return{air:on=>streaks.visible=mist.visible=on,zoom:d=>zoom=Math.max(0,Math.min(1,zoom+d)),tier:n=>pg.setDrawRange(0,n*2),
+update(t,s,dt,sel){
+  const P=U.uPointer.value;P.set(damp(P.x,px,8,dt),damp(P.y,py,8,dt));
+  U.uTime.value=calm?0:t;U.uCamVel.value=calm?0:damp(U.uCamVel.value,Math.min(1,Math.abs(s-prev)/dt*2),6,dt);prev=s;
+  U.uZoom.value=damp(U.uZoom.value,zoom,4,dt);cam.fov=(cam.aspect<1?75:52)-14*U.uZoom.value;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  v.copy(ring.position).project(cam);U.uProx.value=v.z<1?Math.max(0,1-Math.hypot(v.x-P.x,v.y-P.y)):0;
+  ring.rotation.set(P.y*.3,P.x*.4,0);b1.rotation.z+=dt*.5;b2.rotation.z-=dt*.8;flare.quaternion.copy(cam.quaternion);column.rotation.y=U.uTime.value*.15;
+  ring.visible=flare.visible=false;turn=damp(turn,sel,5,dt);
+  const show=s>1.4&&s<2.6;column.visible=false;
+  cards.forEach((c,i)=>{const d=i-turn,f=Math.max(0,1-Math.abs(d)),a=d*1.35;c.visible=false;
+    c.position.set(Math.sin(a)*6,18+d*.25,Math.cos(a)*6);c.rotation.y=a*.8;c.scale.setScalar(.85+f*.25);c.material.uniforms.uFocus.value=f});
+  U.uPortal.value=Math.max(0,Math.min(1,s-2.2))*1.1;dots.visible=dome.visible=s>2.2;
+}};})();
+let dprCap=1.5;
+// City evolution: damped progress, every object eases in
+const sm=(g,a,b)=>T.MathUtils.smoothstep(g,a,b),home=document.getElementById('home');
+scene.add(new T.HemisphereLight(0xbfefff,0x12301f,.9));const sun=new T.DirectionalLight(0xffe2b0,.8);sun.position.set(20,30,15);scene.add(sun);
+const dummy=new T.Object3D(),col=new T.Color();
+const inst=(geo,n,colors)=>{const m=new T.InstancedMesh(geo,new T.MeshLambertMaterial(),n);for(let i=0;i<n;i++)m.setColorAt(i,col.set(colors[i%colors.length]));m.frustumCulled=false;scene.add(m);return m};
+const put=(m,i,x,y,z,sc,rx=0,ry=0)=>{dummy.position.set(x,y,z);dummy.rotation.set(rx,ry,0);dummy.scale.setScalar(sc);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)};
+// trees: trunk and three-part crown
+const spots=[];for(let z=-28;z<=28;z+=8)spots.push([-2.9,z],[2.9,z+4]);
+const NT=spots.length,trunk=inst(new T.CylinderGeometry(.09,.15,1.2,6).translate(0,.6,0),NT,[0x8a5a36]);
+const leaf=inst(new T.IcosahedronGeometry(.6,1),NT*3,[0x2fbf5b,0x52d96a,0x23a06a]);
+// humans: head, body, two swinging legs and arms
+const NP=60,skin=[0xf1c9a5,0xc98e65,0x9a6846],shirts=[0xffd966,0xff7fa8,0x6ac8ff,0xffffff,0xff9a5a];
+const head=inst(new T.SphereGeometry(.14,10,8),NP,skin),body=inst(new T.CylinderGeometry(.15,.12,.5,8),NP,shirts);
+const limb=(len,w)=>new T.BoxGeometry(w,len,w).translate(0,-len/2,0);
+const legs=[inst(limb(.55,.09),NP,[0x3b5b8c]),inst(limb(.55,.09),NP,[0x3b5b8c])],arms=[inst(limb(.42,.07),NP,skin),inst(limb(.42,.07),NP,skin)];
+const folk=Array.from({length:NP},(_,i)=>({x:(i%2?1:-1)*(1.75+R()*.6),dir:R()<.5?-1:1,o:R()*60,v:.7+R()*.6}));
+const drones=Array.from({length:8},()=>{const m=new T.Mesh(new T.TorusGeometry(.35,.08,8,20).rotateX(Math.PI/2),new T.MeshBasicMaterial({color:0x9fe8ff}));scene.add(m);return m});
+const hood=[7,12,17].map(r=>{const m=new T.Mesh(new T.TorusGeometry(r,.05,6,120).rotateX(Math.PI/2),new T.MeshBasicMaterial({color:0x7dff9e,transparent:true}));m.position.set(0,.25,4);scene.add(m);return m});
+const fade=(m,k,o=1)=>{m.material.transparent=true;m.material.opacity=o*k;m.visible=k>.001};
+// City film: plays by itself when the visitor asks for About me
+const FILM=7000, START=.12;
+const film={on:false,done:false,t0:0};
+const fill=document.querySelector('#filmbar u'),toAbout=()=>document.getElementById('about').scrollIntoView({behavior:calm?'auto':'smooth'});
+let gs=START,prevT=0;
+film.play=()=>{
+  if(film.on)return;
+  if(film.done){toAbout();return}
+  gs=START;
+  scrollTo({top:0,behavior:'instant'});
+  film.on=true;film.t0=performance.now();document.body.classList.add('film');
+};
+film.finish=()=>{
+  if(!film.on)return;
+  film.on=false;film.done=true;gs=1;document.body.classList.remove('film');
+  requestAnimationFrame(toAbout);
+};
+document.getElementById('play').onclick=()=>{film.done=false;film.play()};
+// scrolling, swiping or arrow keys on the first screen play the film instead of jumping past it
+let lastMove=0,touchY=0;
+const gate=(e,down)=>{
+  const intro=document.getElementById('intro'),now=performance.now();
+  if(document.getElementById('boot')||(intro&&!intro.classList.contains('out'))){lastMove=now;return}
+  if(film.on){e.preventDefault();return}
+  if(film.done||scrollY>innerHeight*.3||e.target.closest&&e.target.closest('#ai'))return;
+  if(!down)return;
+  e.preventDefault();
+  if(now-lastMove<500){lastMove=now;return} // leftover momentum from closing the profile screen
+  film.play();
+};
+const opt={capture:true,passive:false};
+addEventListener('wheel',e=>gate(e,e.deltaY>0),opt);
+addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{capture:true,passive:true});
+addEventListener('touchmove',e=>gate(e,touchY-e.touches[0].clientY>20),opt);
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest('input,button,a,select,summary'))gate(e,true)},true);
+document.getElementById('skip').onclick=film.finish;
+addEventListener('keydown',e=>{if(e.key==='Escape')film.finish()});
+document.querySelector('nav a[href="#about"]').onclick=e=>{e.preventDefault();film.play()};
+window.cityFilm=film;
+const dark=new T.Color(0),dusk=new T.Color(0x04140f);
+function story(t,s){
+  const dt=Math.min(.05,t-prevT);prevT=t;
+  if(film.on){
+    const x=Math.max(0,Math.min(1,(performance.now()-film.t0-900)/(FILM-900)));
+    gs=START+(1-START)*(.4*x+.6*x*x*(3-2*x));
+    fill.style.transform=`scaleX(${x})`;
+    if(x===1){gs=1;if(performance.now()-film.t0>FILM+400)film.finish()}
+  }else{
+    // if someone scrolls past without pressing the button, finish the city quietly
+    if(scrollY>innerHeight*.3)film.done=true;
+    gs+=((film.done?1:START)-gs)*(1-Math.exp(-1.5*dt));
+  }
+  const g=gs,k=calm?0:t;
+  scene.background.copy(dark).lerp(dusk,sm(g,0,.4));scene.fog.color.copy(scene.background);
+  fade(grid,sm(g,.05,.15));
+  towers.forEach(o=>{const a=sm(g,.14+o.d*.08,.32+o.d*.08),low=Math.min(o.h,1.6),h=a*low+sm(g,.45+o.d*.03,.66+o.d*.03)*(o.h-low);o.g.visible=o.m.visible=a>.001;o.g.scale.y=o.m.scale.y=Math.max(.01,h)});
+  trees.visible=false;
+  spots.forEach(([x,z],i)=>{const e=sm(g,.24+i/NT*.14,.32+i/NT*.14),sway=Math.sin(k+i)*.03;const q=e*.7;put(trunk,i,x,0,z,q);
+    put(leaf,i*3,x+sway,1.5*q,z,q);put(leaf,i*3+1,x+.25+sway,1.2*q,z+.1,q*.7);put(leaf,i*3+2,x-.2+sway,1.25*q,z-.14,q*.75)});
+  folk.forEach((p,i)=>{const e=sm(g,.3+i/NP*.12,.34+i/NP*.12),z=((p.o+k*p.v)%60-30)*p.dir,w=Math.sin(k*p.v*6+i)*.6,face=p.dir>0?0:Math.PI;
+    const q=e*.42,u=(m,n,dx,y,rx=0,ry=0)=>put(m,n,p.x+dx*.42,y*q,z,q,rx,ry);
+    u(head,i,0,1.27);u(body,i,0,.85);
+    legs.forEach((m,j)=>u(m,i,j?.08:-.08,.6,j?w:-w,face));arms.forEach((m,j)=>u(m,i,j?.21:-.21,1.08,j?-w:w,face))});
+  [trunk,leaf,head,body,...legs,...arms].forEach(m=>m.instanceMatrix.needsUpdate=true);
+  cars.forEach((o,i)=>{const e=sm(g,.46+i*.004,.52+i*.004);o.m.visible=e>.001;o.m.scale.setScalar(e)});
+  fade(roofs,sm(g,.6,.7),.8);fade(parks,sm(g,.6,.72),.8);solar.forEach(p=>{const e=sm(g,.62,.72);p.visible=e>.001;p.scale.setScalar(e)});
+  rotors.forEach(r=>{const e=sm(g,.64,.76);r.parent.visible=e>.001;r.parent.scale.y=e});
+  arcs.forEach(a=>{const e=sm(g,.74,.84);fade(a.L,e,.3);fade(a.d,e)});
+  drones.forEach((d,i)=>{const e=sm(g,.76,.86),an=k*.25+i*.8;d.scale.setScalar(e);d.visible=e>.001;d.position.set(Math.cos(an)*(9+i),12+Math.sin(an*2),Math.sin(an)*(9+i))});
+  hood.forEach((m,i)=>{const e=sm(g,.86+i*.03,.93+i*.03)*(1-sm(s,0,.4));fade(m,e,.7);m.scale.set(.5+.5*e,1,.5+.5*e)});
+  dust.visible=g>.3;fx.air(false);
+  if(s<.02){const an=.64+(calm?0:(1-g)*.9),c=calm?0:sm(g,.24,.38)*(1-sm(g,.44,.6)),r=50-30*c;cam.position.set(Math.sin(an)*r,44-18*(calm?1:g)-14*c,Math.cos(an)*r);cam.lookAt(0,3-2*c,6*c)}
+}
+let composer;
+if(T.UnrealBloomPass){composer=new T.EffectComposer(renderer);composer.addPass(new T.RenderPass(scene,cam));composer.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),.55,.4,.25))}
+function size(){renderer.setPixelRatio(Math.min(devicePixelRatio,dprCap));renderer.setSize(innerWidth,innerHeight);composer&&composer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?75:55;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+// Camera path: [position, target] for city, street, layers, pull-back
+const path=[[[30,26,40],[0,3,0]],[[0,2.4,22],[0,2.6,0]],[[0,20,19],[0,18,0]],[[0,16,46],[0,11,0]]].map(k=>k.map(a=>new T.Vector3(...a)));
+const pos=path[0][0].clone(),look=path[0][1].clone(),a=new T.Vector3(),b=new T.Vector3(),v=new T.Vector3();
+const secs=['home','street','projects','contact'].map(id=>document.getElementById(id));
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+let start;
+renderer.setAnimationLoop(ms=>{
+  start??=ms;const t=(ms-start)/1000;
+  let s=0;secs.forEach((el,i)=>{if(i&&scrollY>el.offsetTop-innerHeight)s=i-1+Math.min(1,(scrollY-el.offsetTop+innerHeight)/innerHeight)});
+  const i=Math.min(2,Math.floor(s)),f=T.MathUtils.smoothstep(s-i,0,1);
+  a.lerpVectors(path[i][0],path[i+1][0],f);b.lerpVectors(path[i][1],path[i+1][1],f);
+  pos.lerp(a,.07);look.lerp(b,.07);
+  cam.position.copy(pos);cam.position.x+=mx*2;cam.lookAt(look);
+  towers.forEach(o=>{const k=calm?1:T.MathUtils.smoothstep(t-o.d,0,1.6);o.g.scale.y=o.m.scale.y=Math.max(.01,o.h*k)});
+  const street=Math.abs(s-1)<.3;
+  scan.visible=street;scan.position.z=calm?0:18-(t*7)%40;
+  layers.forEach((g,j)=>{g.visible=false;g.position.y+=(18+j*1.6+(j>sel?2.5:0)+(j===sel?1.2:0)-g.position.y)*.1;g.scale.setScalar(j===sel?1.1:1)});
+  tags.forEach(o=>{v.copy(o.v).project(cam);o.e.style.opacity=street&&v.z<1?1:0;o.e.style.left=(v.x+1)/2*innerWidth+'px';o.e.style.top=(1-v.y)/2*innerHeight+'px'});
+  if(!calm)dust.rotation.y=t*.01;
+  extras(t,s);
+  const dt=Math.min(.05,(ms-(fx.last||ms))/1000)||.016;fx.last=ms;fx.update(t,s,dt,sel);
+  story(t,s);
+  composer?composer.render():renderer.render(scene,cam);
+});
+</script>
+<div id="boot"><div class="orb"></div><h2>M.A.A.R.A</h2><p>Mapping and Analysis Research Assistant</p><div><button class="b" data-v="1">Start with voice</button><button class="b" data-v="">Start silently</button></div></div>
+<details id="ai"><summary>M.A.A.R.A assistant</summary><p id="say" aria-live="polite"></p><div>
+<button class="b" data-c="about">About</button><button class="b" data-c="projects">Projects</button><button class="b" data-c="tour">Tour</button><button class="b" data-c="contact">Contact</button></div>
+<form id="f"><input id="q" aria-label="Command" placeholder="Type: show projects"></form></details>
+<script>
+(()=>{
+let voice=false,timer,typing;
+const say=text=>{const el=document.getElementById('say');let i=0;clearInterval(typing);typing=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typing)},18);
+  if(voice&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}};
+const lines={home:'This is Thilaksan’s green city. Thilaksan studies town and country planning at the University of Moratuwa.',about:'Here are Thilaksan’s profile, skills and experience.',street:'Research view. The study looks at Colombo’s streets from a pedestrian’s point of view.',projects:'Opening projects. Select Project details on any card.',contact:'You can reach Thilaksan by email or LinkedIn.'};
+const go=id=>{say(lines[id]);const f=window.cityFilm;
+  if(id==='about'&&f){f.play();return}
+  if(f&&f.on)f.finish();
+  document.getElementById(id).scrollIntoView({behavior:'smooth'})};
+function run(c){
+  clearInterval(timer);c=c.toLowerCase();
+  if(c.includes('tour')){const ids=Object.keys(lines);let i=0;go(ids[0]);timer=setInterval(()=>{if(++i<ids.length)go(ids[i]);else clearInterval(timer)},8000);return}
+  const k=[['project','projects'],['about','about'],['skill','about'],['research','street'],['street','street'],['contact','contact'],['home','home']].find(x=>c.includes(x[0]));
+  k?go(k[1]):say('Try: about, projects, research, contact or tour.');
+}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q');run(q.value);q.value=''};
+addEventListener('wheel',()=>clearInterval(timer),{passive:true});addEventListener('touchstart',()=>clearInterval(timer),{passive:true});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{voice=!!b.dataset.v;document.getElementById('boot').remove();if(innerWidth<700)document.getElementById('ai').open=false;say('Systems online. I am Maara. Choose a command or ask for the tour.')});
+})();
+</script>
+<div id="sys"><button class="b" id="zo" aria-label="Zoom out">−</button><button class="b" id="zi" aria-label="Zoom in">+</button><select id="tier" aria-label="Quality"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select></div>
+<script>
+(()=>{const q=id=>document.getElementById(id),t={low:[4000,1],med:[5000,1.5],high:[12000,1.75]};
+const set=()=>{const[n,d]=t[q('tier').value];fx.tier(n);dprCap=d;size()};
+if(innerWidth<700)q('tier').value='low';q('tier').onchange=set;set();
+q('zi').onclick=()=>fx.zoom(.25);q('zo').onclick=()=>fx.zoom(-.25);})();
+</script>
+<script>
+(()=>{const sec=document.getElementById('projects'),list=[...sec.querySelectorAll('.c')],n=list.length;let cur=-1;
+const span=()=>sec.offsetHeight-innerHeight;
+function draw(){const i=Math.round(Math.max(0,Math.min(1,(scrollY-sec.offsetTop)/span()))*(n-1));if(i===cur)return;cur=i;
+  list.forEach((c,j)=>{const a=(j-i)*Math.PI*2/n,f=Math.cos(a),r=Math.min(innerWidth*.45,430);
+    c.style.transform=`translate(-50%,-50%) translate3d(${Math.sin(a)*r}px,0,${(f-1)*260}px)`;
+    c.style.opacity=j===i?1:f<-.5?0:.3;c.style.zIndex=Math.round(f*10)+10;c.style.pointerEvents=j===i?'auto':'none';c.inert=j!==i});
+  document.getElementById('count').textContent=(i+1)+' of '+n}
+const go=d=>scrollTo({top:sec.offsetTop+span()*Math.max(0,Math.min(n-1,cur+d))/(n-1),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{cur=-1;draw()});draw()})();
+</script>
+<style>
+#intro{position:fixed;inset:0;z-index:7;background:radial-gradient(#0a2418,#000 70%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;align-content:center;gap:30px;padding:24px;transition:opacity 1s}
+#intro>div{position:relative}#intro.out{opacity:0;pointer-events:none}
+#sky{position:absolute;inset:auto 0 0;width:100%;height:75%;fill:none;stroke:#7dff9e;stroke-width:1.5;filter:drop-shadow(0 0 6px #7dff9e);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0}50%{opacity:.45}}
+#photo{width:min(70vw,340px);aspect-ratio:1}
+#photo i{position:absolute;inset:0;background:var(--img) center/cover;border-radius:50%;opacity:0}
+.go #photo i{animation:join 2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes join{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.15);filter:brightness(2.2)}to{opacity:1;transform:none;filter:none}}
+.go #photo{animation:glow 2.4s ease-in-out 2.6s infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 8px #7dff9e)}to{filter:drop-shadow(0 0 34px #7dff9e)}}
+#who{opacity:0;transition:opacity 1s .6s,transform 1s .6s;transform:translateY(20px)}.go #who{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#sky{animation:none;opacity:.3}.go #photo i{animation:none;opacity:1}.go #photo{animation:none}}
+/* Profile ring */
+.go #photo{animation:none}
+#photo::before,#photo::after{content:"";position:absolute;border-radius:50%;pointer-events:none;opacity:0}
+
+/* solid green border with glow */
+#photo::after{inset:-9px;border:4px solid #39ff88;
+  box-shadow:0 0 18px #39ff88,inset 0 0 14px #39ff8899}
+
+/* orbiting light trail and two small arcs */
+#photo::before{inset:-24px;
+  background:conic-gradient(#39ff8800 0 5%,#39ff88 30%,#eaffef 31%,#0000 31% 50%,#39ff8866 50% 58%,#0000 58% 82%,#39ff8866 82% 90%,#0000 90%);
+  -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px))}
+
+.go #photo::after{animation:ringIn .8s 2.4s ease-out forwards,ringPulse 2.6s 3.2s ease-in-out infinite}
+.go #photo::before{animation:ringIn .8s 2.8s ease-out forwards,ringSpin 6s linear infinite}
+
+@keyframes ringIn{from{opacity:0;scale:1.18}to{opacity:1;scale:1}}
+@keyframes ringPulse{50%{box-shadow:0 0 36px #39ff88,inset 0 0 22px #39ff88bb}}
+@keyframes ringSpin{to{rotate:1turn}}
+
+@media(prefers-reduced-motion:reduce){
+  .go #photo::before,.go #photo::after{animation:none;opacity:1}
+}
+</style>
+<div id="intro"><svg id="sky" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 390H60V250H130V390H160V180L200 150L240 180V390H290V280H370V390H400V90H450V50V90H500V390H540V220H620V390H660V140H720V390H760V300H860V390H890V200H950V390H1000"/><circle cx="820" cy="110" r="60"/><path d="M820 30V190M740 110H900"/></svg>
+<div id="who">
+  <p class="hi"><span class="wave">👋</span> Hey folks, welcome to my world!</p>
+  <h1>Thilaksan S</h1>
+  <p class="deg">BSc (Hons) in Urban Informatics and Planning</p>
+  <p class="uni">4th year undergraduate, 2023/2027<br>University of Moratuwa</p>
+  <p class="tag">Come watch empty land grow into a smart city.</p>
+  <button class="b" id="enter">Enter portfolio</button>
+</div>
+<div id="photo" role="img" aria-label="Profile photo of Thilaksan S"></div></div>
+<script>
+(()=>{const intro=document.getElementById('intro'),p=document.getElementById('photo');
+const holder="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" rx="200" fill="#0f3020"/><text x="200" y="235" font-size="90" text-anchor="middle" fill="#7dff9e">TS</text></svg>');
+const use=u=>p.style.setProperty('--img','url("'+u+'")');use(holder);const im=new Image();im.onload=()=>use('photo.jpg.jpeg');im.src='photo.jpg.jpeg';
+[['0 0,55% 0,45% 50%,0 35%','-220px','-160px','-40deg'],['55% 0,100% 0,100% 45%,45% 50%','240px','-180px','35deg'],['0 35%,45% 50%,30% 100%,0 100%','-260px','120px','28deg'],['45% 50%,100% 45%,100% 100%,70% 100%','250px','170px','-30deg'],['45% 50%,70% 100%,30% 100%','0px','260px','60deg']].forEach(([c,x,y,r],i)=>{const e=document.createElement('i');e.style.cssText='clip-path:polygon('+c+');--x:'+x+';--y:'+y+';--r:'+r+';--d:'+i*.18+'s';p.append(e)});
+const close=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');intro.inert=true;scrollTo(0,0)};
+document.getElementById('enter').onclick=close;intro.addEventListener('wheel',close,{passive:true});intro.addEventListener('touchmove',close,{passive:true});
+const begin=()=>{intro.classList.add('go')};
+addEventListener('logo:docked',begin,{once:true});})();
+</script>
+<script src="logo-mark.js" onerror="dispatchEvent(new Event('logo:docked'))"></script>
+<script src="analysis.js"></script>
+<script src="projects.js"></script>
+<script src="design-lab.js"></script>
+<script src="maara-orb.js"></script>
+<style>
+/* Move only the full name to the top-left corner */
+#boot p{
+  position:fixed !important;
+  top:20px !important;
+  left:20px !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  margin:0 !important;
+  max-width:min(240px,45vw) !important;
+  padding:4px 0 4px 12px !important;
+  text-align:left !important;
+  font:600 15px/1.5 Oxanium,sans-serif !important;
+  color:#effff2 !important;
+  border-left:3px solid #7dff9e;
+  text-shadow:0 0 8px #000,0 0 4px #000;
+  z-index:30 !important;
+  opacity:1 !important;
+}
+</style>
+<script>
+(() => {
+  const p = document.querySelector('#boot p');
+  if (!p) return;
+  const words = ['Mapping', 'and', 'Analysis', 'Research', 'Assistant'];
+  p.innerHTML =
+    '<strong style="display:block;font-size:20px;color:#7dff9e">M.A.A.R.A</strong>' +
+    words.map(w =>
+      '<b style="color:#7dff9e;font-size:1.2em">' + w[0].toUpperCase() + '</b>' + w.slice(1)
+    ).join(' ');
+})();
+</script>
+</body>
+</html>
