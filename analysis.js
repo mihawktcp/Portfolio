@@ -24,14 +24,34 @@ const A = [
   video:['videos/RF.mp4','3D connected-fill stages. A georeferenced visualisation, not a calibrated hydrodynamic (HEC-RAS or CFD) model.'],
   limit:'Quantile classes put a similar share of cells in each class, so "very high" is relative within this DSD.',
   out:'Index and 1 to 5 class GeoTIFFs, GN exposure tables, map pack, MP4 animation.' },
-
+{ t:'KKS hub: from site analysis to concept', w:'Kankesanthurai, Jaffna', cover:'PF_Conceptual.jpeg',
+  s:'Can an underused 2.4-acre harbour-side site become a viable coastal tourism and seafood hub?',
+  tools:'Individual project: GIS mapping, market analysis, demand forecasting and financial appraisal.',
+  steps:[['1. Find the site',[['PF_Administrative_Boundary.png','Administrative boundary'],['PF_Selected_Area.png','Selected 2.4-acre site'],['PF_Road_acessibility.png','Road accessibility']]],
+         ['2. Check the planning controls',[['PF_Coastal_Zone.png','Coastal zone'],['PF_Zoning_classification.png','Zoning classification']]],
+         ['3. Understand the market',[['PF_Population_Density.png','Population density'],['PF_market_area.png','Market area']]],
+         ['4. Find the gap',[['PF_Competitors.png','Competitors'],['PF_Complementry_facilities.png','Complementary facilities']]],
+         ['5. Weigh land value',[['PF_Land_value.png','Land value']]]],
+  method:'6. Site, planning, market and value evidence shaped the development concept, which was then costed and appraised.',
+  final:['PF_Conceptual.jpeg','Proposed development concept'],
+  finding:'Conditionally feasible. Estimated cost LKR 302.65 million. High demand: NPV +LKR 106.04 million, IRR 42.2%, BCR 1.387. Low demand: NPV −LKR 97.55 million, IRR 3.51%, BCR 0.643.',
+  limit:'Land vesting, zoning compatibility and coastal development approvals still need confirmation.' },
 { t:'Drive-time accessibility from Colombo Fort', w:'Western Province', cover:'drive_times.png',
   s:'How far can people travel by road from Colombo Fort, and how many residents come within reach as time increases?',
   tools:'Network analysis: OpenStreetMap roads, geoBoundaries, 2024 GN division population.',
   method:'Clipped the road network, assigned speeds by road class, calculated fastest travel times, overlaid population and animated route convergence.',
   final:['drive_times.png','Drive-time map'], video:['videos/drive_times.mp4','Modelled route convergence'],
   limit:'Speeds are assumed and convergence is modelled, not counted. For strategic screening, not detailed design.' },
-
+{ t:'Regional situational analysis', w:'North Western Province · ongoing NPPD project', cover:'N_Location.png',
+  s:'What does the province have, what must it protect, and what should guide its future development?',
+  tools:'GIS thematic mapping for regional planning.',
+  steps:[['1. Locate the region',[['N_Location.png','Location'],['N_Admin_Boundary.png','Administrative boundary']]],
+         ['2. Read the land',[['N_topography.png','Topography'],['N_LULC.png','Land use and land cover'],['N_Agricultural_Land.png','Agricultural land'],['N_waterbody.png','Water bodies'],['N_Irrigation.png','Irrigation systems']]],
+         ['3. Protect what matters',[['N_forest_ecosystem.png','Forest ecosystems'],['N_Coastal_Context.png','Coastal context'],['N_Coastal_Habitats.png','Coastal habitats'],['N_ENVIRONMENTALLY_SENSITIVE_AREAS.png','Environmentally sensitive areas'],['N_Archeological_site.png','Archaeological sites']]],
+         ['4. Serve people',[['N_Population_density.png','Population density'],['N_HOUSING_UNITS.png','Housing units'],['N_Education.png','Educational institutions'],['N_HEALTH.png','Healthcare facilities'],['N_Transportation.png','Transportation']]],
+         ['5. Guide development',[['N_Mahaweli_Development_Area.png','Mahaweli development area'],['N_UDA_Declared_Areas.png','UDA declared areas']]]],
+  method:'Thematic layers were mapped to establish the existing situation of the province for regional planning.',
+  final:['N_ENVIRONMENTALLY_SENSITIVE_AREAS.png','Key constraint: environmentally sensitive areas'] },
 { t:'Geospatial carrying capacity', w:'North Western Province', cover:'CC.jpeg',
   s:'How much development can the land sustainably bear, from very low to very high?',
   tools:'ArcGIS Pro, AHP. Landsat 8, NOAA night lights, DEM, census, NPPD and NSDI data.',
@@ -54,7 +74,82 @@ const A = [
   finding:'Vegetation declined significantly as limestone mining expanded.',
   limit:'Exposed soil and mining look spectrally similar, so read mining extent with caution.' }
 ];
+(() => {
+// [file name without P_ and .png, caption]
+const m = (f, c) => [`P_${f}.png`, c];
 
+const KEY = [
+  ['Development_Pressure', 'Development pressure', 'Where is growth pushing hardest?'],
+  ['Space_Integration', 'Space integration', 'Which streets are best connected within the network?'],
+  ['Accessibility', 'Accessibility', 'Which areas can reach places easily, and which cannot?'],
+  ['Road_Density', 'Road density', 'Where is the road network concentrated or thin?']
+];
+
+window.PDY = {
+  t: 'Padiyatalawa local planning analysis',
+  w: 'Padiyatalawa DSD · ongoing NPPD project',
+  cover: 'P_Development_Pressure.png',
+  s: 'How is Padiyatalawa structured today, and where should local planning focus?',
+  tools: 'GIS thematic mapping and spatial analysis for local planning.',
+  steps: [
+    ['1. Locate the area', [m('Location', 'Location'), m('Regional_Linkage', 'Regional linkages')]],
+    ['2. Read the land', [m('Agro_Ecological Regions', 'Agro-ecological regions'), m('Hydrological_Features', 'Hydrological features'), m('LULC', 'Land use and land cover')]],
+    ['3. Understand people and places', [m('Pop_Dens', 'Population density'), m('Build_Dens', 'Building density'), m('NTL', 'Night-time lights'), m('Public_Facilities', 'Public facilities'), m('Relegios_place', 'Religious places'), m('Archi', 'Archaeological sites'), m('Tourist_Attraction', 'Tourist attractions')]],
+    ['4. Connect', [m('Road', 'Road network')]]
+  ],
+  method: 'Thematic layers build the existing situation. The key analyses then show where movement, services and growth pressure come together.',
+  final: ['P_Development_Pressure.png', 'Development pressure'],
+  limit: 'Work in progress. Maps may change as the local plan develops.',
+  extra: `<div class="kx">
+    <h3>Key analyses</h3>
+    <div class="kx-tabs">${KEY.map(([f, n], i) => `<button type="button" aria-pressed="${!i}" data-k="${i}">${n}</button>`).join('')}</div>
+    <a class="kx-view" target="_blank" rel="noopener" href="images/P_${KEY[0][0]}.png"><img src="images/P_${KEY[0][0]}.png" alt="${KEY[0][1]} map"></a>
+    <p class="kx-q" aria-live="polite">${KEY[0][2]}</p>
+  </div>`
+};
+
+// Switch maps and restart the scan
+document.addEventListener('click', e => {
+  const b = e.target.closest('.kx [data-k]');
+  if (!b) return;
+  const box = b.closest('.kx'), [f, n, q] = KEY[b.dataset.k], a = box.querySelector('.kx-view');
+  box.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  a.href = `images/P_${f}.png`;
+  a.innerHTML = `<img src="images/P_${f}.png" alt="${n} map">`;
+  box.querySelector('.kx-q').textContent = q;
+  a.classList.remove('scan'); void a.offsetWidth; a.classList.add('scan');
+});
+
+// Holographic tilt that follows the pointer
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointermove', e => {
+  const a = e.target.closest?.('.kx-view');
+  if (!a || calm || e.pointerType !== 'mouse') return;
+  const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  a.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+});
+document.addEventListener('pointerout', e => {
+  const a = e.target.closest?.('.kx-view');
+  if (a && !a.contains(e.relatedTarget)) a.style.transform = '';
+});
+
+const css = document.createElement('style');
+css.textContent = `
+.kx{margin:24px 0;padding:18px;border:1px solid #7dff9e88;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#12422999,#04140f);box-shadow:0 0 34px #7dff9e33}
+.kx h3{margin-top:0!important;color:#d4ff6a}
+.kx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.kx-tabs button{padding:10px 16px;border:1px solid #7dff9e;border-radius:30px;background:none;color:#7dff9e;font:600 14px Manrope,sans-serif;cursor:pointer}
+.kx-tabs button[aria-pressed="true"]{background:#7dff9e;color:#04140f;box-shadow:0 0 18px #7dff9e99}
+.kx-view{display:block;position:relative;overflow:hidden;height:min(65vh,560px);padding:8px;background:#f4f6f1;border-radius:10px;transition:transform .2s}
+.kx-view img{width:100%;height:100%;object-fit:contain}
+.kx-view::after{content:"";position:absolute;left:0;right:0;top:-18%;height:18%;background:linear-gradient(#7dff9e00,#7dff9e88);border-bottom:2px solid #39ff88;pointer-events:none;opacity:0}
+.kx-view.scan::after{animation:kxscan 1.1s ease-out}
+@keyframes kxscan{0%{top:-18%;opacity:1}100%{top:100%;opacity:.2}}
+@media(prefers-reduced-motion:reduce){.kx-view.scan::after{animation:none}}
+`;
+document.head.append(css);
+})();
+if (window.PDY) A.push(window.PDY);
 const css = document.createElement('style');
 css.textContent = `
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -122,7 +217,7 @@ d.addEventListener('error', missing, true);
 function open(a) {
   const steps = (a.steps || []).map(([h, m]) => `<h3>${h}</h3><div class="thumbs">${m.map(fig).join('')}</div>`).join('');
   d.innerHTML = `<header><div><h2 id="adt">${a.t}</h2><span>${a.w}</span></div><button class="b" autofocus>Close</button></header>
-  <p>${a.s}</p><p><b>Tools and data:</b> ${a.tools}</p>${steps}
+  <p>${a.s}</p>${a.extra || ''}<p><b>Tools and data:</b> ${a.tools}</p>${steps}
   <div class="join">${a.method}</div>
   <div class="res">${fig(a.final)}</div>
   ${a.video ? `<h3>Animation</h3><video controls playsinline preload="metadata" src="${a.video[0]}"></video><p>${a.video[1]}</p>` : ''}
@@ -172,7 +267,18 @@ cards.forEach((c, i) => {
   c.addEventListener('focus', () => { if (c.matches(':focus-visible')) goTo(i); });
 });
 st.querySelectorAll('[data-d]').forEach(b => b.onclick = () => goTo(front + +b.dataset.d));
-
+document.querySelector('#projects a[href="#analysis"]').addEventListener('click', e => {
+  e.preventDefault();
+  goTo(A.findIndex(a => a.t.startsWith('KKS')));
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-nwp]')) return;
+  goTo(A.findIndex(a => a.t === 'Regional situational analysis'));
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-pdy]')) return;
+  goTo(A.findIndex(a => a === window.PDY));
+});
 const rnd = (a = 1) => (Math.random() - .5) * 2 * a;
 // ---------- Holographic bonsai, drawn entirely in code ----------
 const HUE = 135; // portfolio green, matches --cyan #7dff9e
@@ -327,3 +433,14 @@ new IntersectionObserver(([e]) => {
   if (!seen) cards.forEach(c => c.querySelector('video')?.pause());
 }).observe(sec);
 })();
+{
+const scanCss = document.createElement('style');
+scanCss.textContent = `
+#ad .fig a{position:relative;overflow:hidden;transition:box-shadow .3s,transform .3s}
+#ad .fig a:hover,#ad .fig a:focus-visible{transform:translateY(-4px);box-shadow:0 0 24px #5dffc0aa}
+#ad .fig a::after{content:"";position:absolute;left:0;right:0;top:-8%;height:3px;background:#5dffc0;box-shadow:0 0 18px 6px #5dffc088;opacity:0}
+#ad .fig a:hover::after{animation:sweep 1.4s linear infinite;opacity:1}
+@keyframes sweep{to{top:105%}}
+@media(prefers-reduced-motion:reduce){#ad .fig a::after{display:none}}`;
+document.head.append(scanCss);
+}

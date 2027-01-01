@@ -83,7 +83,7 @@ html:has(body.film){overflow:hidden}
 <div id="filmbar"><i><u></u></i><button class="b" id="skip">Skip</button></div>
 <main>
 <section id="home" style="height:100vh;min-height:0;padding-top:0;padding-bottom:0"><div class="pin"><h1>Thilaksan S</h1><p>Town and Country Planning, University of Moratuwa</p><div class="actions"><button class="b main" id="play">About me</button><a class="b" href="#projects">Projects</a></div></div></section>
-<section id="about" class="sheet"><h2>About me</h2><div class="cards"><article class="c"><h3>Profile</h3><p>I am a fourth-year Town and Country Planning undergraduate at the University of Moratuwa. I use GIS, spatial modelling and web mapping to turn planning questions into clear evidence that supports sustainable, inclusive places.</p></article><article class="c"><h3>Skills</h3><p>GIS and mapping: ArcMap, QGIS, GRASS GIS.<br>Modelling and remote sensing: FUTURES, TerrSet, Google Earth Engine.<br>Code and web: Python, Google Apps Script, GeoJSON, Netlify.</p></article><article class="c"><h3>Experience</h3><p>Trainee Town Planner, National Physical Planning Department. Land-use simulation, carrying-capacity analysis and GIS mapping for the North Western Province.</p></article></div></section>
+<section id="about" class="sheet"><h2>About me</h2><div class="cards"><article class="c"><h3>Profile</h3><p>I am a fourth-year Town and Country Planning undergraduate at the University of Moratuwa. I use GIS, spatial modelling and web mapping to turn planning questions into clear evidence that supports sustainable, inclusive places.</p></article><article class="c"><h3>Skills</h3><p>GIS and mapping: ArcGIS Pro, ArcMap, QGIS, GRASS GIS.<br>Modelling and remote sensing: FUTURES, TerrSet, Google Earth Engine.<br>Code and web: Python, Google Apps Script, GeoJSON, Netlify.</p></article><article class="c"><h3>Experience</h3><p>Trainee Town Planner, National Physical Planning Department. Land-use simulation, carrying-capacity analysis and GIS mapping for the North Western Province.</p></article></div></section>
 <section id="street"><div class="pin"><h2>Reading the street</h2><p>My research compares computational ways to assess Colombo’s street environments from a pedestrian’s point of view.</p></div></section>
 <section id="meetings" class="sheet">
 <style>
@@ -163,10 +163,120 @@ html:has(body.film){overflow:hidden}
 
 </div>
 </section>
+<style>
+@property --mang{syntax:'<angle>';inherits:false;initial-value:0deg}
+#meetings .cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+#meetings .c.mc{padding:0;border:0;background:none;clip-path:none;backdrop-filter:none;transition:transform .25s,filter .25s;filter:drop-shadow(0 0 5px #7dff9e55)}
+#meetings .c.mc:hover,#meetings .c.mc:focus-within{transform:translateY(-8px);box-shadow:none;filter:drop-shadow(0 0 10px #7dff9e) drop-shadow(0 0 24px #7dff9e66)}
+.mi{display:flex;flex-direction:column;width:100%;height:100%;padding:2px;border:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit;
+ background:conic-gradient(from var(--mang),#1f5c3d,#7dff9e,#1f5c3d 30%,#1f5c3d 55%,#d4ff6a,#1f5c3d 85%);animation:mspin 5s linear infinite;
+ clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+@keyframes mspin{to{--mang:360deg}}
+.mbody{flex:1;width:100%;padding-bottom:16px;background:linear-gradient(145deg,#103a25,#071d13 55%);
+ clip-path:polygon(19px 0,100% 0,100% calc(100% - 19px),calc(100% - 19px) 100%,0 100%,0 19px)}
+.mbody img{display:block;width:100%;height:150px;object-fit:cover}
+.mbody span{display:block;padding:10px 16px 0;font-size:13px;line-height:1.5}
+.mbody .mt{font:700 17px/1.3 Syne,sans-serif}
+.mbody .md{color:var(--amber);font-weight:600}
+.mbody .mx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-top:0;margin-top:10px}
+.mbody .mo{color:var(--cyan);font:600 14px Oxanium,sans-serif}
+#mv{margin:auto;width:min(900px,94vw);max-height:92vh;padding:24px;background:#071c14;color:var(--ink);border:1px solid #7dff9e;box-shadow:0 0 40px #7dff9e55;border-radius:4px 24px}
+#mv::backdrop{background:#010806e6}
+html:has(#mv[open]){overflow:hidden}
+#mv h3{font:700 24px/1.3 Syne,sans-serif;margin:8px 0}
+#mv p{margin-top:8px;max-width:70ch}
+#mv .big{display:block;width:100%;height:min(55vh,500px);object-fit:contain;background:#000;margin-top:16px}
+#mv .strip{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+#mv .strip button{flex:0 0 90px;height:64px;padding:2px;border:2px solid transparent;background:none;cursor:pointer}
+#mv .strip button[aria-current=true]{border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+#mv .strip img{width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.mi{animation:none}}
+</style>
+<script>
+(() => {
+  const box = document.createElement('dialog');
+  box.id = 'mv';
+  document.body.append(box);
+  let photos = [], now = 0;
+
+  const show = i => {
+    now = (i + photos.length) % photos.length;
+    const big = box.querySelector('.big');
+    big.src = photos[now].src;
+    big.alt = photos[now].alt;
+    box.querySelectorAll('.strip button').forEach((b, j) => b.setAttribute('aria-current', j === now));
+    box.querySelector('.num').textContent = (now + 1) + ' of ' + photos.length;
+  };
+
+  document.querySelectorAll('#meetings .cards > article').forEach(card => {
+    const title = card.querySelector('h3').textContent;
+    const [date, text] = [...card.querySelectorAll('p')].map(p => p.textContent);
+    const list = [...card.querySelectorAll('.meet img')].map(m => ({ src: m.getAttribute('src'), alt: m.alt }));
+
+    card.classList.add('mc');
+    card.innerHTML = `<button class="mi" aria-haspopup="dialog"><span class="mbody" style="padding-left:0;padding-right:0;padding-top:0">
+      <img src="${list[0].src}" alt="" loading="lazy">
+      <span class="mt">${title}</span><span class="md">${date}</span><span class="mx">${text}</span>
+      <span class="mo">Open record (${list.length} ${list.length > 1 ? 'photos' : 'photo'})</span></span></button>`;
+
+    card.querySelector('button').onclick = () => {
+      photos = list;
+      box.innerHTML = `<button class="b" data-close autofocus style="float:right">Close</button>
+        <h3>${title}</h3><p style="color:var(--amber)">${date}</p><p>${text}</p>
+        <img class="big" alt="">
+        <div class="strip">${list.map((m, j) => `<button data-i="${j}" aria-label="Photo ${j + 1}"><img src="${m.src}" alt=""></button>`).join('')}</div>
+        <button class="b" data-step="-1">Previous</button><button class="b" data-step="1">Next</button> <span class="num"></span>`;
+      box.showModal();
+      show(0);
+    };
+  });
+
+  box.onclick = e => {
+    const b = e.target.closest('button');
+    if (e.target === box || (b && 'close' in b.dataset)) box.close();
+    else if (b && b.dataset.i) show(+b.dataset.i);
+    else if (b && b.dataset.step) show(now + +b.dataset.step);
+  };
+  box.onkeydown = e => {
+    if (e.key === 'ArrowRight') show(now + 1);
+    if (e.key === 'ArrowLeft') show(now - 1);
+  };
+})();
+</script>
 <section id="analysis" class="sheet"></section>
-<section id="projects"><div class="stage"><h2>Projects</h2><div class="orbit"><article class="c"><a class="shot" href="images/Renewable_energy_Cover.png" target="_blank">
-  <img src="images/Renewable_energy_Cover.png" alt="Renewable energy suitability web map of Sri Lanka">
-</a><h3>Renewable Energy Suitability Mapping</h3><p><b>Individual project | GIS and web mapping</b></p><p>A public web map of district-level solar and wind suitability in Sri Lanka, with particular interest in Puttalam and Mannar.</p><a class="b" href="https://renewableenergythilaksan.netlify.app/" target="_blank" rel="noopener">View live map</a><details><summary>Project details</summary><p><b>Problem:</b> Identifying suitable zones for solar and wind development.</p><p><b>Approach:</b> GIS weighted overlay analysis, published as a login-free map for desktop and mobile.</p><p><b>Participation:</b> Visitors suggest sites through a Google Form; Apps Script converts responses to GeoJSON, shown as 50 m circles by energy type. Visitors can also comment.</p><p><b>Value:</b> Can support planners, researchers, investors and communities.</p></details></article><article class="c"><h3>Urban Accessibility and Spatial Equity, Kandy</h3><p><b>Individual project | ArcMap</b></p><p>Network-based analysis of access to public transport along Kandy’s road network.</p><details><summary>Project details</summary><p><b>Problem:</b> Access to public transport may be uneven across the city.</p><p><b>Approach:</b> Service-area analysis for bus, train and tuk-tuk services.</p><p><b>Result:</b> Service-area maps that provide a basis for identifying underserved areas and planning better connections.</p></details></article><article class="c"><h3>Urban Growth and Land-Use Change, Puttalam and Mannar</h3><p><b>Group project | Earth Engine, QGIS, TerrSet, Python</b></p><p>Examining past land-cover change and possible future growth.</p><details><summary>Project details</summary><p><b>My role:</b> Prepared the historical land-use layers for both districts, providing the baseline for change analysis and simulation.</p><p><b>Team methods:</b> Random Forest classification, entropy change analysis and CA–Markov modelling.</p></details></article><article class="c"><h3>Land-Use Simulation, North Western Province</h3><p><b>NPPD internship | FUTURES, GRASS GIS, ArcMap</b></p><p>Assessing how land use may change across the province.</p><details><summary>Project details</summary><p><b>My role:</b> Applied the FUTURES model, presented outputs to the planning team, revised maps after technical feedback and conducted carrying-capacity analysis.</p><p><b>Result:</b> Future land-use maps and GIS outputs for the province’s situation analysis.</p></details></article></div><div class="steps"><button class="b" id="prev">Previous</button><span id="count"></span><button class="b" id="next">Next</button></div></div></section>
+<section id="projects"><div class="stage"><h2>Projects</h2><div class="orbit">
+<article class="c">
+  <a class="shot" href="images/PF_Conceptual.jpeg" target="_blank"><img src="images/PF_Conceptual.jpeg" alt="Concept design of the proposed KKS hub"></a>
+  <h3>KKS Coastal Tourism &amp; Seafood Experience Hub</h3>
+  <p><b>Individual project | Conditionally feasible</b></p>
+  <p>A proposed 2.4-acre seafood and tourism development beside KKS Harbour, Jaffna.</p>
+  <a class="b" href="#analysis">View feasibility maps</a>
+  <details><summary>Project details</summary>
+    <p><b>Proposal:</b> Seafood stalls, restaurants, cold storage, event space, plazas, parking and landscaping.</p>
+    <p><b>Demand:</b> 605 visitors a day now, 730 projected for 2030.</p>
+    <p><b>Cost:</b> LKR 302.65 million.</p>
+    <p><b>High demand:</b> NPV +LKR 106.04 million, IRR 42.2%, BCR 1.387.</p>
+    <p><b>Low demand:</b> NPV −LKR 97.55 million, IRR 3.51%, BCR 0.643.</p>
+    <p><b>Conditions:</b> Visitor demand, tenant occupancy, funding and approvals must be confirmed.</p>
+    <p><b>Local benefit:</b> Potential seafood supply, stalls and jobs for fishers and local businesses.</p>
+  </details>
+</article>
+<article class="c">
+  <h3>North Western Province Regional Physical Plan</h3>
+  <p><b>NPPD internship | Ongoing</b></p>
+  <p>Regional planning for the North Western Province, starting with a study of its existing situation.</p>
+  <p><b>My contribution:</b> GIS thematic mapping for the situational analysis.</p>
+  <button class="b" data-nwp>View situational analysis</button>
+</article>
+<article class="c">
+  <a class="shot" href="images/P_Development_Pressure.png" target="_blank"><img src="images/P_Development_Pressure.png" alt="Padiyatalawa development pressure map"></a>
+  <h3>Padiyatalawa Local Planning Analysis</h3>
+  <p><b>NPPD internship | Ongoing</b></p>
+  <p>Mapping development pressure, space integration, accessibility and road density.</p>
+  <button class="b" data-pdy>View key analyses</button>
+</article>
+<article class="c"><a class="shot" href="images/Renewable_energy_Cover.png" target="_blank"><img src="images/Renewable_energy_Cover.png" alt="Renewable energy suitability web map of Sri Lanka"></a>
+  <h3>Renewable Energy Suitability Mapping</h3><p><b>Individual project | GIS and web mapping</b></p><p>A public web map of district-level solar and wind suitability in Sri Lanka, with particular interest in Puttalam and Mannar.</p><a class="b" href="https://renewableenergythilaksan.netlify.app/" target="_blank" rel="noopener">View live map</a><details><summary>Project details</summary><p><b>Problem:</b> Identifying suitable zones for solar and wind development.</p><p><b>Approach:</b> GIS weighted overlay analysis, published as a login-free map for desktop and mobile.</p><p><b>Participation:</b> Visitors suggest sites through a Google Form; Apps Script converts responses to GeoJSON, shown as 50 m circles by energy type. Visitors can also comment.</p><p><b>Value:</b> Can support planners, researchers, investors and communities.</p></details></article><article class="c"><h3>Land-Use Simulation, North Western Province</h3><p><b>NPPD internship | FUTURES, GRASS GIS, ArcMap</b></p><p>Assessing how land use may change across the province.</p><details><summary>Project details</summary><p><b>My role:</b> Applied the FUTURES model, presented outputs to the planning team, revised maps after technical feedback and conducted carrying-capacity analysis.</p><p><b>Result:</b> Future land-use maps and GIS outputs for the province’s situation analysis.</p></details></article></div><div class="steps"><button class="b" id="prev">Previous</button><span id="count"></span><button class="b" id="next">Next</button></div></div></section>
 <section id="contact"><div class="pin"><h2>Let’s plan greener cities</h2><p>Open to planning, GIS and research opportunities.</p><div><a class="b" href="mailto:s.thilaksan20020526@gmail.com">Email me</a><a class="b" href="https://www.linkedin.com/in/thilaksan-sivapalan" target="_blank" rel="noopener">LinkedIn</a></div></div></section>
 </main>
 
@@ -552,7 +662,7 @@ addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{cu
 </style>
 <div id="intro"><svg id="sky" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 390H60V250H130V390H160V180L200 150L240 180V390H290V280H370V390H400V90H450V50V90H500V390H540V220H620V390H660V140H720V390H760V300H860V390H890V200H950V390H1000"/><circle cx="820" cy="110" r="60"/><path d="M820 30V190M740 110H900"/></svg>
 <div id="who">
-  <p class="hi"><span class="wave">👋</span> Hey mates, welcome to my world!</p>
+  <p class="hi"><span class="wave">👋</span> Hey folks, welcome to my world!</p>
   <h1>Thilaksan S</h1>
   <p class="deg">BSc (Hons) in Urban Informatics and Planning</p>
   <p class="uni">4th year undergraduate, 2023/2027<br>University of Moratuwa</p>
