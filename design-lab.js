@@ -4,15 +4,27 @@
 /* ---------- EDIT YOUR CONTENT HERE ---------- */
 const DIR = 'images/';
 const P = [
- {tab:'Coastal Region', title:'Coastal Regional Planning', tool:'CAD', stage:'2nd year project',
+  {tab:'Coastal Region', title:'Coastal Regional Planning', tool:'CAD', stage:'2nd year project',
   text:'Drawing prepared for a coastal regional planning project.',
   sheets:[['CAD_C.png','Coastal regional planning drawing']]},
- {tab:'Dehiwala Junction', title:'Dehiwala Bakery Junction', tool:'CAD', stage:'Proposal',
+ {tab:'Bakery Junction CAD', title:'Dehiwala Bakery Junction', tool:'CAD', stage:'Proposal',
   text:'Drawing prepared for a proposal at Bakery Junction, Dehiwala.',
   sheets:[['CAD_Dehiwala.jpg','Bakery Junction proposal']]},
+ {tab:'Bakery Junction 3D', title:'Dehiwala Bakery Junction: 3D Proposal', tool:'SketchUp', stage:'3D proposal',
+  text:'SketchUp views of the proposed junction, compared with the existing situation.',
+  sheets:[['D_Proposed.jpg','Proposed design'],
+          ...[1,2,3,4,5,6,7,8].map(n => ['D_'+n+'.jpg','Proposal view '+n]),
+          {before:'D_Exist.jpg', after:'D_Proposed.jpg', cap:'Existing and proposed (drag the line)'},
+          ['D_Exist.jpg','Existing situation']]},
  {tab:'KKS Hub', title:'KKS Coastal Tourism & Seafood Experience Hub', tool:'CAD', stage:'Proposal | Jaffna',
   text:'Promoting sustainable coastal tourism and local economic development in KKS.',
   sheets:[['CAD_KKS.jpg','Proposed KKS hub']]},
+   {tab:'Dehiwala 3D', title:'Dehiwala Bakery Junction: 3D Proposal', tool:'SketchUp', stage:'3D proposal',
+  text:'The existing junction, the proposed design and SketchUp views of the proposal.',
+  sheets:[['D_Exist.jpg','Existing situation'],
+          ['D_Proposed.jpg','Proposed design'],
+          ...[1,2,3,4,5,6,7,8].map(n => ['D_'+n+'.jpg','Proposal view '+n]),
+          {before:'D_Exist.jpg', after:'D_Proposed.jpg', cap:'Existing and proposed (drag the line)'}]},
  {tab:'Kandy Transit City', title:'Transit City Planning, Kandy', tool:'CAD', stage:'Proposal',
   text:'Street section, skyline before and after, and the proposed waterfront.',
   sheets:[['CAD_R1.jpg','Road cross section'],
@@ -153,9 +165,9 @@ function show(np, nk){
   cancelAnimationFrame(sweep);
   art.textContent = '';
   if (s.before) {
-    art.append(img(s.before,'Existing skyline'));
+    art.append(img(s.before,'Existing skyline View'));
     const top = document.createElement('div'); top.className = 'dl-after';
-    top.append(img(s.after,'Envisioned skyline')); art.append(top);
+    top.append(img(s.after,'Envisioned skyline View')); art.append(top);
     art.insertAdjacentHTML('beforeend', `<input class="dl-range" type="range" min="0" max="100" value="50" aria-label="Compare existing and envisioned skyline"><i class="dl-line"></i><span class="dl-grab">&#8596; Drag to compare</span>
       <span class="dl-pill" style="left:0">Existing</span><span class="dl-pill" style="right:0">Envisioned</span>`);
     const range = art.querySelector('input'), cut = v => { range.value = v; art.style.setProperty('--cut', v+'%'); };
