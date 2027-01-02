@@ -76,15 +76,28 @@ body.film nav,body.film #ai,body.film #sys,body.film #home .pin{opacity:0;pointe
 body.film #filmbar{display:flex}
 html:has(body.film){overflow:hidden}
 </style>
+<style>
+html.loading #boot, html.loading #ai { visibility: hidden; }
+</style>
+<script>
+document.documentElement.classList.add('loading');
+addEventListener('DOMContentLoaded', () =>
+  requestAnimationFrame(() => document.documentElement.classList.remove('loading')));
+</script>
+<style>
+#home #intro{position:relative;inset:auto;z-index:1;min-height:100vh}
+body.film #home #intro{opacity:0;pointer-events:none}
+#home #intro{background:transparent}
+#home #sky{display:none}
+</style>
 </head>
 <body>
 <div id="hud"><span></span><div id="bar"></div></div><div id="ret"></div>
-<nav><a href="#home">City</a><a href="#about">About</a><a href="#street">Street</a><a href="#meetings">Meetings</a><a href="#analysis">Analysis</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#meetings">Meetings</a><a href="#research">Research</a><a href="#analysis">Analysis</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 <div id="filmbar"><i><u></u></i><button class="b" id="skip">Skip</button></div>
 <main>
 <section id="home" style="height:100vh;min-height:0;padding-top:0;padding-bottom:0"><div class="pin"><h1>Thilaksan S</h1><p>Town and Country Planning, University of Moratuwa</p><div class="actions"><button class="b main" id="play">About me</button><a class="b" href="#projects">Projects</a></div></div></section>
 <section id="about" class="sheet"><h2>About me</h2><div class="cards"><article class="c"><h3>Profile</h3><p>I am a fourth-year Town and Country Planning undergraduate at the University of Moratuwa. I use GIS, spatial modelling and web mapping to turn planning questions into clear evidence that supports sustainable, inclusive places.</p></article><article class="c"><h3>Skills</h3><p>GIS and mapping: ArcGIS Pro, ArcMap, QGIS, GRASS GIS.<br>Modelling and remote sensing: FUTURES, TerrSet, Google Earth Engine.<br>Code and web: Python, Google Apps Script, GeoJSON, Netlify.</p></article><article class="c"><h3>Experience</h3><p>Trainee Town Planner, National Physical Planning Department. Land-use simulation, carrying-capacity analysis and GIS mapping for the North Western Province.</p></article></div></section>
-<section id="street"><div class="pin"><h2>Reading the street</h2><p>My research compares computational ways to assess Colombo’s street environments from a pedestrian’s point of view.</p></div></section>
 <section id="meetings" class="sheet">
 <style>
 .meet{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
@@ -243,9 +256,46 @@ html:has(#mv[open]){overflow:hidden}
   };
 })();
 </script>
+<section id="research" class="sheet">
+<style>
+#research h2{color:#ffd966;border-color:#ffd96677}
+.rs{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center;margin-top:30px}
+.rs-holo{position:relative;perspective:900px;padding-bottom:50px}
+.rs-holo figure{position:relative;overflow:hidden;transform:rotateY(12deg);animation:rsf 6s ease-in-out infinite alternate;
+ -webkit-mask:radial-gradient(closest-side,#000 70%,#0000 102%);mask:radial-gradient(closest-side,#000 70%,#0000 102%)}
+.rs-holo img{display:block;width:100%}
+.rs-holo figure::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#04140f88 3px 4px)}
+.rs-holo figure::after{content:"";position:absolute;left:0;right:0;height:3px;background:#fff4be;box-shadow:0 0 24px 9px #ffd966;animation:rss 4s linear infinite}
+.rs-base{position:absolute;left:10%;right:10%;bottom:0;height:60px;border:2px solid #ffd966;border-radius:50%;box-shadow:0 0 30px #ffd966,inset 0 0 30px #ffd96688}
+@keyframes rsf{to{transform:rotateY(4deg) translateY(-14px)}}
+@keyframes rss{from{top:0}to{top:100%}}
+#research .rs .c{justify-self:center;width:100%;max-width:380px;border-color:#ffd966;background:linear-gradient(145deg,#ffd96626,#0a2418ee 45%);box-shadow:0 0 30px #ffd96644}
+#research .rs .shot{height:auto;aspect-ratio:16/9;border:1px solid #ffd96688}
+#research .rs h3{color:#ffd966}
+#research .rs .b{border-color:#ffd966;background:#ffd966;color:#04140f}
+@media(max-width:899px){.rs{grid-template-columns:1fr}.rs-holo figure{transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.rs-holo figure,.rs-holo figure::after{animation:none}.rs-holo figure::after{display:none}}
+</style>
+  <h2>Research</h2>
+  <div class="rs">
+    <div class="rs-holo">
+      <figure><img src="images/research-holo-gold.jpg" alt="Concept illustration of a holographic city street"></figure>
+      <div class="rs-base"></div>
+    </div>
+    <article class="c">
+      <a class="shot" href="images/research-cover-gold.jpg" target="_blank"><img src="images/research-cover-gold.jpg" alt="Research cover: computer-based assessment and human perception of streetscapes in Colombo"></a>
+      <h3>Computer vs Human Perception of Colombo Streets</h3>
+      <p><b>4th-year research | Completed 2026</b></p>
+      <p>Five computational methods compared with undergraduate and expert judgements.</p>
+      <button class="b" data-isrp>Explore the research</button>
+    </article>
+  </div>
+</section>
+
 <section id="analysis" class="sheet"></section>
 <section id="projects"><div class="stage"><h2>Projects</h2><div class="orbit">
-<article class="c">
+
+  <article class="c">
   <a class="shot" href="images/PF_Conceptual.jpeg" target="_blank"><img src="images/PF_Conceptual.jpeg" alt="Concept design of the proposed KKS hub"></a>
   <h3>KKS Coastal Tourism &amp; Seafood Experience Hub</h3>
   <p><b>Individual project | Conditionally feasible</b></p>
@@ -555,7 +605,7 @@ addEventListener('resize',size);size();
 // Camera path: [position, target] for city, street, layers, pull-back
 const path=[[[30,26,40],[0,3,0]],[[0,2.4,22],[0,2.6,0]],[[0,20,19],[0,18,0]],[[0,16,46],[0,11,0]]].map(k=>k.map(a=>new T.Vector3(...a)));
 const pos=path[0][0].clone(),look=path[0][1].clone(),a=new T.Vector3(),b=new T.Vector3(),v=new T.Vector3();
-const secs=['home','street','projects','contact'].map(id=>document.getElementById(id));
+const secs=['home','about','projects','contact'].map(id=>document.getElementById(id));
 let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
 let start;
 renderer.setAnimationLoop(ms=>{
@@ -566,7 +616,7 @@ renderer.setAnimationLoop(ms=>{
   pos.lerp(a,.07);look.lerp(b,.07);
   cam.position.copy(pos);cam.position.x+=mx*2;cam.lookAt(look);
   towers.forEach(o=>{const k=calm?1:T.MathUtils.smoothstep(t-o.d,0,1.6);o.g.scale.y=o.m.scale.y=Math.max(.01,o.h*k)});
-  const street=Math.abs(s-1)<.3;
+  const street=false;
   scan.visible=street;scan.position.z=calm?0:18-(t*7)%40;
   layers.forEach((g,j)=>{g.visible=false;g.position.y+=(18+j*1.6+(j>sel?2.5:0)+(j===sel?1.2:0)-g.position.y)*.1;g.scale.setScalar(j===sel?1.1:1)});
   tags.forEach(o=>{v.copy(o.v).project(cam);o.e.style.opacity=street&&v.z<1?1:0;o.e.style.left=(v.x+1)/2*innerWidth+'px';o.e.style.top=(1-v.y)/2*innerHeight+'px'});
@@ -586,7 +636,7 @@ renderer.setAnimationLoop(ms=>{
 let voice=false,timer,typing;
 const say=text=>{const el=document.getElementById('say');let i=0;clearInterval(typing);typing=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(typing)},18);
   if(voice&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}};
-const lines={home:'This is Thilaksan’s green city. Thilaksan studies town and country planning at the University of Moratuwa.',about:'Here are Thilaksan’s profile, skills and experience.',street:'Research view. The study looks at Colombo’s streets from a pedestrian’s point of view.',projects:'Opening projects. Select Project details on any card.',contact:'You can reach Thilaksan by email or LinkedIn.'};
+const lines={home:'This is Thilaksan’s green city. Thilaksan studies town and country planning at the University of Moratuwa.',about:'Here are Thilaksan’s profile, skills and experience.',projects:'Opening projects. Select Project details on any card.',contact:'You can reach Thilaksan by email or LinkedIn.'};
 const go=id=>{say(lines[id]);const f=window.cityFilm;
   if(id==='about'&&f){f.play();return}
   if(f&&f.on)f.finish();
@@ -594,7 +644,7 @@ const go=id=>{say(lines[id]);const f=window.cityFilm;
 function run(c){
   clearInterval(timer);c=c.toLowerCase();
   if(c.includes('tour')){const ids=Object.keys(lines);let i=0;go(ids[0]);timer=setInterval(()=>{if(++i<ids.length)go(ids[i]);else clearInterval(timer)},8000);return}
-  const k=[['project','projects'],['about','about'],['skill','about'],['research','street'],['street','street'],['contact','contact'],['home','home']].find(x=>c.includes(x[0]));
+  const k=[['project','projects'],['about','about'],['skill','about'],['contact','contact'],['home','home']].find(x=>c.includes(x[0]));
   k?go(k[1]):say('Try: about, projects, research, contact or tour.');
 }
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
@@ -667,7 +717,7 @@ addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{cu
   <p class="deg">BSc (Hons) in Urban Informatics and Planning</p>
   <p class="uni">4th year undergraduate, 2023/2027<br>University of Moratuwa</p>
   <p class="tag">Come watch empty land grow into a smart city.</p>
-  <button class="b" id="enter">Enter portfolio</button>
+  <button class="b" id="enter">About me</button> <a class="b" href="#projects">Projects</a>
 </div>
 <div id="photo" role="img" aria-label="Profile photo of Thilaksan S"></div></div>
 <script>
@@ -675,8 +725,9 @@ addEventListener('scroll',draw,{passive:true});addEventListener('resize',()=>{cu
 const holder="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" rx="200" fill="#0f3020"/><text x="200" y="235" font-size="90" text-anchor="middle" fill="#7dff9e">TS</text></svg>');
 const use=u=>p.style.setProperty('--img','url("'+u+'")');use(holder);const im=new Image();im.onload=()=>use('photo.jpg.jpeg');im.src='photo.jpg.jpeg';
 [['0 0,55% 0,45% 50%,0 35%','-220px','-160px','-40deg'],['55% 0,100% 0,100% 45%,45% 50%','240px','-180px','35deg'],['0 35%,45% 50%,30% 100%,0 100%','-260px','120px','28deg'],['45% 50%,100% 45%,100% 100%,70% 100%','250px','170px','-30deg'],['45% 50%,70% 100%,30% 100%','0px','260px','60deg']].forEach(([c,x,y,r],i)=>{const e=document.createElement('i');e.style.cssText='clip-path:polygon('+c+');--x:'+x+';--y:'+y+';--r:'+r+';--d:'+i*.18+'s';p.append(e)});
-const close=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');intro.inert=true;scrollTo(0,0)};
-document.getElementById('enter').onclick=close;intro.addEventListener('wheel',close,{passive:true});intro.addEventListener('touchmove',close,{passive:true});
+const play=document.getElementById('play');
+document.getElementById('home').replaceChildren(intro);
+document.getElementById('enter').onclick=()=>play.click();
 const begin=()=>{intro.classList.add('go')};
 addEventListener('logo:docked',begin,{once:true});})();
 </script>
@@ -718,5 +769,203 @@ addEventListener('logo:docked',begin,{once:true});})();
     ).join(' ');
 })();
 </script>
+<!-- HOLOGRAM PORTRAIT: paste just above </body> in index.html -->
+<style>
+.go #photo,#photo{animation:none;filter:drop-shadow(0 0 22px #ffd96688)}
+#photo .holo{position:absolute;inset:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#04140f}
+#photo .holo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#photo .gold,#photo .real{clip-path:inset(100% 0 0 0)}
+/* 1: gold hologram builds upward. 2: real photo scans downward */
+.go #photo .gold{animation:hRise 2.4s .4s ease-in-out forwards,hFlick .18s 2.8s steps(2) 4}
+.go #photo .real{animation:hDrop 2s 4s ease-in-out forwards}
+#photo .beam{position:absolute;left:0;right:0;height:3px;top:100%;opacity:0;background:#fff4be;box-shadow:0 0 18px 7px #ffd966}
+.go #photo .beam{animation:bUp 2.4s .4s ease-in-out,bDown 2s 4s ease-in-out}
+#photo .lines{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#ffd96622 3px 4px);animation:hLines 1s linear infinite;opacity:.5;pointer-events:none}
+/* hover or tap to see the hologram again */
+#photo .real{transition:opacity .5s}
+#photo .holo:hover .real,#photo .holo.on .real{opacity:0}
+@keyframes hRise{to{clip-path:inset(0)}}
+@keyframes hDrop{from{clip-path:inset(0 0 100% 0);filter:sepia(1) brightness(2)}to{clip-path:inset(0);filter:none}}
+@keyframes hFlick{50%{opacity:.4;transform:translateX(5px)}}
+@keyframes bUp{from{top:100%;opacity:1}to{top:0;opacity:1}}
+@keyframes bDown{from{top:0;opacity:1}to{top:100%;opacity:1}}
+@keyframes hLines{to{background-position:0 8px}}
+/* gold rings and two tilted orbits */
+#photo::after{border-color:#ffd966!important;box-shadow:0 0 18px #ffd966,inset 0 0 14px #ffd96699!important}
+.go #photo::after{animation:ringIn .8s 2.4s forwards!important}
+#photo::before{background:conic-gradient(#0000 0 5%,#ffd966 30%,#fff4be 31%,#0000 31% 50%,#ffd96666 50% 58%,#0000 58% 82%,#ffd96666 82% 90%,#0000 90%)!important}
+#photo .orb3{position:absolute;inset:-12% -22%;border:1px solid #ffd96699;border-radius:50%;pointer-events:none;animation:orbit3 7s linear infinite}
+#photo .orb3+.orb3{animation-direction:reverse;animation-duration:11s}
+#photo .orb3::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;border-radius:50%;background:#fff4be;box-shadow:0 0 14px #ffd966}
+@keyframes orbit3{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@media(prefers-reduced-motion:reduce){#photo .gold,#photo .real{clip-path:none;animation:none!important}#photo .beam,#photo .orb3,#photo .lines{display:none}}
+</style>
+<script>
+(() => {
+  const p = document.getElementById('photo');
+  p.querySelectorAll('i').forEach(e => e.remove());   // removes the broken-glass pieces
+  p.insertAdjacentHTML('beforeend', `<div class="holo">
+    <img class="gold" src="images/holo-gold.jpg" alt="">
+    <img class="real" src="photo.jpg.jpeg" alt="">
+    <div class="lines"></div><div class="beam"></div>
+  </div><span class="orb3"></span><span class="orb3"></span>`);
+  p.querySelector('.holo').onclick = e => e.currentTarget.classList.toggle('on');
+})();
+</script>
+<!-- FUTURISTIC FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Oxanium:wght@500;700&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body, p, li, td, input, select, summary, #say {
+  font-family: 'Exo 2', sans-serif !important;
+}
+body { font-weight: 400; font-size: 17px; line-height: 1.7; }
+
+h1, h2, h3, #mv h3, .mbody .mt {
+  font-family: Orbitron, sans-serif !important;
+  letter-spacing: .03em;
+  line-height: 1.25;
+}
+h2 { font-size: clamp(28px, 4vw, 52px) !important; }
+h3 { font-size: 19px !important; }
+
+nav a, .b, button, .md, .mo, #who .tag, #who .deg {
+  font-family: Oxanium, sans-serif !important;
+  letter-spacing: .03em;
+}
+nav a, .b { font-size: 15px !important; font-weight: 700 !important; }
+
+/* brighter text on dark backgrounds */
+.c p, .sheet p, #who p { color: #f4fff6; text-shadow: 0 1px 6px #000; }
+</style>
+<!-- ISRP RESEARCH: paste just above </body> in index.html -->
+<style>
+#isrp{margin:auto;width:min(1100px,96vw);max-height:94vh;padding:24px;background:#071c14;color:#effff2;border:1px solid #ffd966;box-shadow:0 0 45px #ffd96655;border-radius:4px 24px}
+#isrp::backdrop{background:#010806ee}
+html:has(#isrp[open]){overflow:hidden}
+#isrp h3{color:#ffd966;margin:30px 0 12px}
+#isrp .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#isrp .k{padding:14px;border:1px solid #ffd96655;background:#ffd9660f;border-radius:4px 16px}
+#isrp .k b{display:block;font:800 30px Orbitron,sans-serif;color:#ffd966}
+#isrp .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#isrp button[aria-pressed=true]{background:#ffd966;color:#04140f}
+#isrp .frame{display:block;position:relative;overflow:hidden;background:#fff;border-radius:10px;padding:8px}
+#isrp .frame img{display:block;width:100%;max-height:70vh;object-fit:contain}
+#isrp .frame.scan::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:#ffd966;box-shadow:0 0 22px 9px #ffd966;animation:isc 1.2s ease-out forwards}
+@keyframes isc{from{top:0}to{top:100%;opacity:0}}
+#isrp table{width:100%;border-collapse:collapse;font-size:14px}
+#isrp td,#isrp th{padding:9px 6px;text-align:left;border-bottom:1px solid #ffd96633}
+#isrp td i{display:block;height:5px;margin-top:4px;background:linear-gradient(90deg,#b2841c,#fff4be)}
+#isrp .wide{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){#isrp .frame.scan::after{display:none}}
+</style>
+<script>
+(() => {
+const img = (f, alt) => `<a class="frame" href="images/${f}" target="_blank" rel="noopener"><img src="images/${f}" alt="${alt}" loading="lazy"></a>`;
+const STREETS = [
+  ['Marine Drive', 'IR_marine_drive.png', 'Coastal street environment'],
+  ['Bauddhaloka Mawatha', 'IR_bauddhaloka_mawatha.png', 'Urban arterial environment'],
+  ['Staple Street', 'IR_Staple_street.png', 'Contrasting urban street environment'],
+  ['1st Cross Street', 'IR_First_Cross_Street.png', 'Dense commercial environment']
+];
+const ROWS = [
+  ['Semantic segmentation', 'Openness', 67.1, 62.8],
+  ['View-fraction analysis', 'Openness', 66.4, 48.7],
+  ['Chromatic analysis', 'Imageability', 39.3, 50.7],
+  ['GPT-based assessment', 'Beauty', 72.1, 71.8],
+  ['Place Pulse predictions', 'Beauty', 41.3, 39.7],
+  ['Beautimeter composite', 'Beauty', 65.9, 82.1]
+];
+const cell = v => `<td>${v}%<i style="width:${v}%"></i></td>`;
+const d = document.createElement('dialog');
+d.id = 'isrp';
+d.setAttribute('aria-label', 'Streetscape research');
+d.innerHTML = `<button class="b" data-x autofocus style="float:right">Close</button>
+<h2>Can computers see streets as people do?</h2>
+<p><b>Examining the agreement between computer-based assessment methods and human perception on streetscape: a photograph-based study in Colombo</b></p>
+<p>Fourth-year individual research project, University of Moratuwa. Completed December 2026.<br>Supervisor: Dr Chethika Abeynayake</p>
+<p style="margin:14px 0">Computers are increasingly used to assess streets, but do they reflect what people perceive? This study compares five computational approaches with the judgements of undergraduates and experts.</p>
+<div class="g">${[[4,'study streets'],[51,'photographs analysed'],[108,'participants: 82 undergraduates, 26 experts'],[3818,'eligible judgements']].map(([n,t]) => `<div class="k"><b>${n.toLocaleString('en')}</b>${t}</div>`).join('')}</div>
+<h3>Study area</h3>${img('IR_S.png', 'Study area map')}
+<p>Streets vary in Space Syntax integration, built-up intensity, land use and tree canopy.</p>
+<h3>Walk the streets</h3>
+<div class="tabs">${STREETS.map((s,i) => `<button class="b" data-s="${i}">${s[0]}</button>`).join('')}</div>
+<div class="view"></div><p class="why" aria-live="polite"></p>
+<h3>Methodology</h3>${img('IR_M.png', 'Methodology framework')}
+<h3>One street view, five ways of seeing</h3>${img('IR_E.png', 'Each method applied to the same photograph')}
+<h3>Key findings</h3>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+<div class="k"><b>85.8%</b>Observed agreement of computational methods on greenness (κ = 0.744).<br><small>Limitation: methods share some underlying inputs.</small></div>
+<div class="k"><b>82.1%</b>Beautimeter composite agreement with experts on beauty. GPT reached 72.1% with undergraduates.<br><small>Limitation: small expert sample.</small></div>
+<div class="k"><b>79.6–21.7%</b>Undergraduate and expert agreement, from liveliness down to boredom.<br><small>Limitation: photographs do not capture the full street experience.</small></div></div>
+<h3>Computer and human agreement (selected)</h3>
+<div class="wide"><table><tr><th>Method</th><th>Attribute</th><th>Undergraduates</th><th>Experts</th></tr>
+${ROWS.map(([m,a,u,e]) => `<tr><td>${m}</td><td>${a}</td>${cell(u)}${cell(e)}</tr>`).join('')}</table></div>
+<h3>Full results: observed agreement and κ</h3>${img('IR_R.png', 'Observed agreement and kappa by attribute for undergraduates and experts')}`;
+document.body.append(d);
+
+const show = i => {
+  const [name, file, why] = STREETS[i];
+  d.querySelector('.view').innerHTML = img(file, `${name}: photograph route and collected photos`);
+  d.querySelector('.view .frame').classList.add('scan');
+  d.querySelector('.why').textContent = `${name}: ${why}`;
+  d.querySelectorAll('[data-s]').forEach((b,j) => b.setAttribute('aria-pressed', j === i));
+};
+show(0);
+d.addEventListener('click', e => {
+  const s = e.target.closest('[data-s]');
+  if (s) show(+s.dataset.s);
+  if (e.target === d || e.target.closest('[data-x]')) d.close();
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-isrp]')) d.showModal();
+});
+})();
+</script>
+<!-- HOLOGRAM UPGRADE: paste just above </body> in index.html -->
+<style>
+#research .rs{grid-template-columns:2.1fr 1fr;gap:3vw}
+#research .rs-holo figure{animation:hx-float 5s ease-in-out infinite alternate;transform:perspective(1100px) rotateY(var(--ry,9deg)) rotateX(var(--rx,2deg));
+ -webkit-mask:none;mask:none;cursor:zoom-in;transition:transform .15s;border:1px solid #ffd966aa;box-shadow:0 0 25px #ffd96688,0 0 80px #ffd96633}
+#research .rs-holo img{animation:hx-build 2.2s ease-out both paused}
+#research .rs-holo.seen img{animation-play-state:running}
+#research .rs-holo figure::before{opacity:.25}
+#research .rs-holo figure::after{opacity:.7}
+.rs-holo .hx-shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffd96655,#0000 35%)}
+.rs-holo .hx-beam{height:50px;margin:-2px 12% 0;background:linear-gradient(#ffd96655,#0000);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+.rs-holo small{display:block;text-align:center;color:#ffd966;position:relative}
+@keyframes hx-float{to{translate:0 -14px}}
+@keyframes hx-build{from{clip-path:inset(100% 0 0 0);filter:brightness(3)}to{clip-path:inset(0);filter:none}}
+@media(max-width:899px){#research .rs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#research .rs-holo figure,#research .rs-holo img{animation:none}}
+</style>
+<script>
+(() => {
+  const box = document.querySelector('#research .rs-holo');
+  if (!box) return;
+  const fig = box.querySelector('figure'), img = fig.querySelector('img');
+  img.src = 'images/research-holo-full.jpg';
+  img.alt = 'Concept illustration of the research: computer-based assessment, human perception and agreement analysis';
+  fig.insertAdjacentHTML('beforeend', '<div class="hx-shine"></div>');
+  fig.insertAdjacentHTML('afterend', '<div class="hx-beam"></div>');
+  box.insertAdjacentHTML('beforeend', '<small>Concept illustration, not study results. Click to enlarge.</small>');
+
+  // build the hologram when it scrolls into view
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { box.classList.add('seen'); o.disconnect(); }
+  }, { threshold: .25 }).observe(box);
+
+  // tilt and light follow the pointer
+  fig.addEventListener('pointermove', e => {
+    const r = fig.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    fig.style.setProperty('--ry', (x - .5) * 14 + 'deg');
+    fig.style.setProperty('--rx', (.5 - y) * 10 + 'deg');
+    fig.style.setProperty('--mx', x * 100 + '%');
+    fig.style.setProperty('--my', y * 100 + '%');
+  });
+  fig.addEventListener('pointerleave', () => fig.removeAttribute('style'));
+  fig.onclick = () => window.open(img.src, '_blank');
+})();
+</script>
+
 </body>
 </html>
